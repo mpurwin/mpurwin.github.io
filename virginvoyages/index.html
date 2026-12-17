@@ -3,8 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="apple-touch-icon" href="/images/Maxwell%20Purwin%20webclip.png">
 <title>Virgin Voyages | Maxwell Purwin</title>
-<link rel="icon" type="image/png" href="../images/Maxwell%20Purwin%20webclip.png">
+<link rel="icon" type="image/png" href="/images/Maxwell%20Purwin%20webclip.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
@@ -37,8 +38,8 @@ nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;justify-content
 
 /* HERO — full viewport, GIF bg */
 .hero{height:100vh;display:flex;flex-direction:column;justify-content:flex-end;padding:0 48px 72px;position:relative;overflow:hidden}
-.hero-bg{position:absolute;inset:0;background:#0b1530 center/cover no-repeat}
-.hero-bg.use-gif{background-image:url('/images/VV Header Website.gif')}
+.hero-bg{position:absolute;inset:0;background:linear-gradient(135deg, #0a1f4e 0%, #0e3a7a 40%, #0a2d6b 70%, #061530 100%)}
+.hero-bg.use-gif{background:url('/images/VV Header Website.gif') center/cover no-repeat,linear-gradient(135deg, #0a1f4e 0%, #0e3a7a 40%, #0a2d6b 70%, #061530 100%)}
 .hero-bg video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
 .hero-scrim{position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,0.92) 0%,rgba(0,0,0,0.3) 50%,rgba(0,0,0,0.05) 100%)}
 .hero-content{position:relative;z-index:2}
@@ -228,8 +229,19 @@ footer{border-top:1px solid var(--gray-200);padding:40px 48px;display:flex;flex-
 .pnav-bg{position:absolute;inset:0;background-size:cover;background-position:center;opacity:0.08;transition:opacity .4s}.pnav-item:hover .pnav-bg{opacity:0.18}
 /* Previous/Next backgrounds: Cloudinary video, loaded as the cards come near; the GIF only if the video can't play */
 .pnav-bg video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
-.pnav-bg-jff.use-gif{background-image:url('/images/mini animation header.gif')}
-.pnav-bg-um.use-gif{background-image:url('/images/University Motors GIF Website 2.gif')}
+/* next/previous cards: the video, then the GIF from GitHub, then the project's colour */
+.pnav-bg-vv{background-image:linear-gradient(135deg, #0a1f4e 0%, #0e3a7a 40%, #0a2d6b 70%, #061530 100%)}
+.pnav-bg-vv.use-gif{background-image:url('/images/VV Header Website.gif'),linear-gradient(135deg, #0a1f4e 0%, #0e3a7a 40%, #0a2d6b 70%, #061530 100%)}
+.pnav-bg-um{background-image:linear-gradient(135deg, #2a1200 0%, #8b3a00 40%, #5c2800 70%, #1a0a00 100%)}
+.pnav-bg-um.use-gif{background-image:url('/images/University Motors GIF Website 2.gif'),linear-gradient(135deg, #2a1200 0%, #8b3a00 40%, #5c2800 70%, #1a0a00 100%)}
+.pnav-bg-cpbs{background-image:linear-gradient(135deg, #111418 0%, #2a3040 40%, #1c2230 70%, #0a0c10 100%)}
+.pnav-bg-cpbs.use-gif{background-image:url('/images/CPBS HEADER_GIF_2.gif'),linear-gradient(135deg, #111418 0%, #2a3040 40%, #1c2230 70%, #0a0c10 100%)}
+.pnav-bg-dlm{background-image:linear-gradient(135deg, #0a1a0a 0%, #1a4a1a 40%, #0f300f 70%, #050f05 100%)}
+.pnav-bg-dlm.use-gif{background-image:url('/images/DLM HEADER_1.gif'),linear-gradient(135deg, #0a1a0a 0%, #1a4a1a 40%, #0f300f 70%, #050f05 100%)}
+.pnav-bg-photo{background-image:linear-gradient(135deg, #111111 0%, #333333 40%, #222222 70%, #080808 100%)}
+.pnav-bg-photo.use-gif{background-image:url('/images/Photography Header GIF_1_1.gif'),linear-gradient(135deg, #111111 0%, #333333 40%, #222222 70%, #080808 100%)}
+.pnav-bg-jff{background-image:linear-gradient(135deg, #12051e 0%, #3d1166 40%, #250a40 70%, #0a0212 100%)}
+.pnav-bg-jff.use-gif{background-image:url('/images/mini animation header.gif'),linear-gradient(135deg, #12051e 0%, #3d1166 40%, #250a40 70%, #0a0212 100%)}
 
 .vv-page{border-top:1px solid var(--gray-200)}
 .vv-section{}
@@ -585,224 +597,475 @@ footer{border-top:1px solid var(--gray-200);padding:40px 48px;display:flex;flex-
 .tick-wrap.is-in{opacity:1;transform:none}
 .tick-wrap:not(.is-in){transition:none}
 </style>
+
+
+
+
+
+<style>
+/* ═══ Virgin Voyages · spreads on paper (pool mockup) ═══ */
+:root {
+  --night: #0c1420; --night-2: #131d2c; --ivory: #ece6dc; --ivory-dim: rgba(236,230,220,.62); --ivory-rule: rgba(236,230,220,.14);
+  --paper: #efebe4; --paper-2: #e5dfd4; --ink: #17140f; --ink-dim: #6f685d; --ink-rule: rgba(23,20,15,.13);
+  --blue: #0057ff; --blue-lit: #5b8cff; --hl: rgba(0,87,255,.18);
+  --s2: 16px; --s3: 24px; --s4: 40px; --s5: 64px; --s6: clamp(96px, 9vw, 140px); --s7: clamp(128px, 13vw, 200px);
+  --edge: clamp(24px, 4vw, 64px);
+}
+html, body { background: var(--paper); }
+body { color: var(--ink); font-family: var(--body); -webkit-font-smoothing: antialiased; }
+::selection { background: rgba(0,87,255,.2); color: var(--ink); }
+:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; border-radius: 2px; }
+html { scrollbar-color: #c9c2b6 var(--paper); }
+.wrap { width: 100%; max-width: 1360px; margin-inline: auto; padding-inline: var(--edge); box-sizing: border-box; }
+
+/* ── nav: clear over the film, night glass past it ── */
+nav { background: transparent !important; border-bottom: 0 !important; backdrop-filter: none !important; -webkit-backdrop-filter: none !important; isolation: isolate; }
+nav::before { content: ''; position: absolute; inset: 0; z-index: -1; background: rgba(239,235,228,.86); backdrop-filter: blur(22px) saturate(1.2); -webkit-backdrop-filter: blur(22px) saturate(1.2);
+              border-bottom: 1px solid var(--ink-rule); opacity: 0; transition: opacity .45s var(--ease); }
+nav.is-visible::before { opacity: 1; }
+nav .nav-logo { color: var(--ink) !important; text-transform: uppercase; letter-spacing: .14em; opacity: 0; transform: translateY(-6px); pointer-events: none;
+                transition: opacity .45s var(--ease) .1s, transform .45s var(--ease) .1s; }
+nav.is-visible .nav-logo { opacity: 1; transform: none; pointer-events: auto; }
+nav:not(.is-visible) .nav-links a { color: rgba(255,255,255,.86) !important; }
+nav:not(.is-visible) .nav-links a:hover { color: #fff !important; }
+
+/* ── header: the film, the name centred on an even veil ── */
+.vid-hero { position: sticky; top: 0; z-index: 0; height: 100vh; height: 100svh; min-height: 560px; overflow: hidden; background: #0b1530; }
+.vid-hero::after { content: ''; position: absolute; inset: 0; z-index: 1; pointer-events: none;
+                   background: radial-gradient(ellipse 70% 60% at 50% 50%, rgba(8,12,20,.36), rgba(8,12,20,.18) 70%), linear-gradient(to bottom, rgba(12,20,32,0) 75%, rgba(12,20,32,.25)); }
+.vid-title { position: absolute; left: 0; right: 0; top: 50%; transform: translateY(-50%); z-index: 2; margin: 0; text-align: center; color: #fff;
+             font-family: var(--display); font-weight: 400; font-size: clamp(56px, 9vw, 140px); line-height: .9; letter-spacing: .03em; text-transform: uppercase;
+             text-shadow: 0 2px 40px rgba(0,0,0,.2); }
+.vid-sub { display: block; margin-top: clamp(22px, 2.4vw, 36px); font-family: var(--body); font-size: clamp(11px, .9vw, 13px); font-weight: 500; line-height: 1; letter-spacing: .32em; margin-right: -.32em; color: rgba(255,255,255,.82); text-shadow: 0 1px 16px rgba(0,0,0,.3); }
+
+/* ── the page rises over the film ── */
+.sheet { position: relative; z-index: 1; background: var(--paper); border-radius: 28px 28px 0 0; margin-top: -28px; }
+/* ── footer: the pool at night, the name, Let's Talk beneath it ── */
+.pool-foot { position: relative; z-index: 1; display: block; padding: 0; border: 0; height: clamp(110px, 9vw, 140px); background: #bcd6d6; overflow: hidden; }
+.pool-foot canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.pool-foot .footer-contact { position: absolute; left: 50%; bottom: 22%; transform: translateX(-50%); z-index: 1; font-size: 10px; font-weight: 500;
+                             letter-spacing: .18em; text-transform: uppercase; color: #1a2a40; padding: 4px 2px; }
+
+/* ═══ Virgin Voyages · "as it ran": each piece of work shown in the format it lived in ═══ */
+.vx { --wrapw: 1240px; padding-bottom: clamp(72px, 7vw, 112px); }
+.vx-wrap { width: 100%; max-width: var(--wrapw); margin-inline: auto; padding-inline: var(--edge); box-sizing: border-box; }
+.vx-ch { padding-top: clamp(96px, 10vw, 168px); }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* type */
+.vx-kick { display: flex; align-items: baseline; gap: 14px; font-size: 11px; font-weight: 500; letter-spacing: .18em; text-transform: uppercase; color: var(--ink-dim); margin: 0 0 18px; }
+.vx-kick span { color: var(--blue); letter-spacing: .08em; }
+.vx-fig { font-family: var(--display); font-weight: 400; font-size: clamp(56px, 6.2vw, 100px); line-height: .9; letter-spacing: -.01em; color: var(--ink); margin: 0; white-space: nowrap; }
+.vx-fig--words { white-space: normal; font-size: clamp(48px, 5.2vw, 84px); max-width: 8.5em; }
+.vx-arrow { width: .5em; height: .5em; vertical-align: .12em; margin: 0 .08em; color: var(--ink-dim); }
+.vx-body { font-size: 15px; line-height: 1.75; color: #3d382f; max-width: 52ch; margin: 0; }
+.vx-hint { margin: 28px 0 0; font-size: 12px; letter-spacing: .04em; color: var(--ink-dim); }
+.vx-hint span { margin-left: 10px; font-variant-numeric: tabular-nums; color: var(--ink); }
+.vx-head .vx-body { margin-top: 28px; }
+.vx-head--wide { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); column-gap: clamp(32px, 6vw, 112px); align-items: start; margin-bottom: clamp(40px, 4.5vw, 64px); }
+.vx-head--wide .vx-body { margin-top: 0; }
+
+/* highlighter, the site's thread */
+.vx-hl, .vx-link, .vx-toc-c { background: linear-gradient(transparent 58%, var(--hl) 58%, var(--hl) 92%, transparent 92%) no-repeat; background-size: 0% 100%; transition: background-size .55s var(--ease); }
+
+/* ── opening ── */
+.vx-open { padding-top: clamp(88px, 9vw, 144px); }
+.vx-toc a { display: grid; grid-template-rows: auto auto 1fr; row-gap: 10px; text-decoration: none; color: inherit; }
+.vx-toc-f { font-family: var(--display); font-size: clamp(30px, 2.8vw, 44px); line-height: 1; color: var(--ink); transition: transform .5s var(--ease); }
+.vx-toc-c { justify-self: start; font-size: 12px; line-height: 1.45; color: var(--ink-dim); transition: background-size .55s var(--ease), color .2s; }
+.vx-toc a:hover .vx-toc-c, .vx-toc a:focus-visible .vx-toc-c { background-size: 100% 100%; color: var(--ink); }
+.vx-toc a:hover .vx-toc-f { transform: translateY(-3px); }
+
+/* ── 01 feed grid ── */
+.vx-post { all: unset; position: relative; display: block; cursor: zoom-in; border-radius: 12px; overflow: hidden; background: var(--paper-2); aspect-ratio: 2 / 3; }
+.vx-post.is-bare { background: linear-gradient(135deg, #0a1f4e 0%, #0e3a7a 40%, #0a2d6b 70%, #061530 100%); }   /* both copies failed: the project's colour */
+.vx-post video, .vx-post img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 1.1s cubic-bezier(.2,.7,.2,1); }
+.vx-post:hover img, .vx-post:hover video { transform: scale(1.04); }
+.vx-post:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
+.vx-feed:not(.is-all) .vx-more { display: none; }
+.vx-link { all: unset; cursor: pointer; display: block; width: max-content; margin: 32px auto 0; font-size: 13px; color: var(--ink); padding: 2px 2px; }
+.vx-link:hover, .vx-link:focus-visible { background-size: 100% 100%; }
+
+/* ── 02 stories in a phone ── */
+.vx-two { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: clamp(40px, 8vw, 140px); align-items: center; }
+.vx-stories, .vx-story { position: absolute; inset: 0; }
+.vx-story { opacity: 0; transition: opacity .35s var(--ease); }
+.vx-story.is-on { opacity: 1; }
+.vx-story img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.vx-bars i { flex: 1; height: 2px; border-radius: 2px; background: rgba(255,255,255,.35); overflow: hidden; }
+.vx-bars i::after { content: ''; display: block; height: 100%; width: calc(var(--p, 0) * 100%); background: #fff; }
+.vx-tap { all: unset; position: absolute; z-index: 2; top: 0; bottom: 0; width: 50%; cursor: pointer; }
+.vx-tap--prev { left: 0; cursor: w-resize; } .vx-tap--next { right: 0; cursor: e-resize; }
+.vx-tap:focus-visible { box-shadow: inset 0 0 0 2px var(--blue); }
+
+/* ── 03 the sticker table ── */
+.vx-table { position: relative; height: clamp(560px, 46vw, 680px); border-radius: 28px; background: var(--paper-2); overflow: hidden; touch-action: pan-y; }
+.vx-head--table { position: absolute; z-index: 1; left: clamp(28px, 4vw, 64px); top: clamp(32px, 4vw, 64px); width: min(36%, 420px); pointer-events: none; }
+.vx-sticker { position: absolute; z-index: 2; left: var(--x); top: var(--y); width: var(--s); height: var(--s); margin: calc(var(--s) / -2) 0 0 calc(var(--s) / -2);
+              transform: rotate(var(--r)); cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none; transition: transform .35s var(--ease), filter .35s var(--ease); }
+.vx-sticker img { width: 100%; height: 100%; object-fit: contain; display: block; pointer-events: none; -webkit-user-drag: none; }
+.vx-sticker:hover { transform: rotate(var(--r)) scale(1.05); }
+.vx-sticker.is-held { cursor: grabbing; transform: rotate(0deg) scale(1.12); filter: drop-shadow(0 18px 22px rgba(40,30,20,.25)); transition: filter .2s; }
+
+/* ── 04 the reel ── */
+.vx-reel-wrap { position: relative; }
+.vx-reel { --pad: max(var(--edge), calc((100vw - var(--wrapw)) / 2 + var(--edge))); display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: var(--pad);
+           padding: 0 var(--pad) 4px; scrollbar-width: none; overscroll-behavior-x: contain; }
+.vx-reel::-webkit-scrollbar { display: none; }
+.vx-reel > * { scroll-snap-align: start; flex: 0 0 auto; }
+.vx-vid.vv-vid-thumb { width: clamp(200px, 17vw, 250px); aspect-ratio: 9 / 16; border-radius: 12px; background: var(--paper-2); isolation: isolate; transform: none; }
+.vx-vid.vv-vid-thumb:hover { transform: none; }
+.vx-vid img { transform: scale(1.03); transition: transform 1.1s cubic-bezier(.2,.7,.2,1); border-radius: 12px !important; }   /* YouTube's stills hold the video between dark blurred sides: zoom in a touch so no hairline of those sides shows at the tile's edge */
+.vx-vid:hover img { transform: scale(1.07); }
+.vx-vid .vv-vid-play { border-radius: 12px; align-items: flex-end; justify-content: flex-start; padding: 16px; font-size: 13px; background: linear-gradient(to top, rgba(8,12,20,.45), rgba(8,12,20,0) 40%); }
+.vx-vid iframe.vv-yt-frame { border-radius: 0 !important; }
+.vx-vid.playing { overflow: hidden; border-radius: 12px; }
+.vx-reel-nav { display: flex; justify-content: flex-end; gap: 8px; margin-top: 20px; }
+.vx-arrowbtn { all: unset; cursor: pointer; width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; font-size: 15px; color: var(--ink); background: var(--paper-2); transition: background .2s, opacity .2s; }
+.vx-arrowbtn:hover { background: #d9d2c5; }
+.vx-arrowbtn:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+.vx-arrowbtn[disabled] { opacity: .35; cursor: default; }
+
+/* ── 05 the hub ── */
+.vx-note { font-size: 12px; letter-spacing: .04em; color: var(--ink-dim); margin: 0 0 18px; }
+#workflow .hub { border-color: var(--ink-rule); box-shadow: 0 50px 90px -50px rgba(40,30,20,.5); }
+
+/* ── 06 the book ── */
+.vx-two--book { grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); }
+.vx-book .guide { padding: 0; justify-content: flex-end; }
+.vx-book .guide > * { max-width: 420px; }
+
+/* reveal: things settle in as they arrive */
+@media (prefers-reduced-motion: no-preference) {
+  .vx-in { opacity: 0; transform: translateY(24px); transition: opacity .9s var(--ease), transform .9s cubic-bezier(.2,.7,.2,1); }
+  .vx-in.is-in { opacity: 1; transform: none; }
+}
+
+/* ── smaller screens ── */
+@media (max-width: 1100px) {
+}
+@media (max-width: 960px) {
+  .vx-ch--stories .vx-two { grid-template-columns: 1fr; }
+  .vx-head--wide { grid-template-columns: 1fr; row-gap: 28px; }
+  .vx-two, .vx-two--book { grid-template-columns: 1fr; row-gap: 56px; }
+  .vx-book .guide { justify-content: center; }
+  .vx-head--table { position: relative; left: auto; top: auto; width: auto; padding: 32px 28px 0; }
+  .vx-fig { white-space: normal; font-size: clamp(48px, 13vw, 80px); }
+}
+@media (max-width: 560px) {
+}
+
+/* ── round 2: smaller stills, intro beside its results, a true phone, stickers each in their own place ── */
+.vx-open-grid { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); column-gap: clamp(40px, 6vw, 112px); align-items: center; }
+.vx-lede { font-family: var(--display); font-weight: normal; font-size: clamp(22px, 2.1vw, 31px); line-height: 1.2; letter-spacing: -.005em; color: #1d1b19; margin: 0; }
+.vx-toc { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 36px 28px; }
+.vx-feed { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px; }
+.vx-feed .vx-post { border-radius: 10px; }
+
+.vx-ch--stories .vx-two { grid-template-columns: minmax(0, 520px) auto; justify-content: space-between; column-gap: clamp(48px, 8vw, 140px); max-width: 1160px; margin-inline: 0 auto; }
+.vx-thumbs { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 8px; margin-top: 22px; }
+.vx-thumb { all: unset; cursor: pointer; aspect-ratio: 9 / 16; border-radius: 6px; overflow: hidden; background: var(--paper-2); opacity: .55; transition: opacity .3s var(--ease), box-shadow .3s var(--ease); }
+.vx-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.vx-thumb:hover { opacity: .9; }
+.vx-thumb.is-on { opacity: 1; box-shadow: 0 0 0 2px var(--paper), 0 0 0 4px var(--blue); }
+.vx-thumb:focus-visible { box-shadow: 0 0 0 2px var(--paper), 0 0 0 4px var(--blue); }
+/* the phone: a modern handset's proportions, the story card under the status bar */
+.vx-phone { --pw: clamp(250px, 21vw, 290px); width: var(--pw); aspect-ratio: 71.6 / 147.6; padding: calc(var(--pw) * .035); border-radius: calc(var(--pw) * .17); box-sizing: border-box;
+            background: #1b1915; box-shadow: 0 50px 90px -40px rgba(40,30,20,.55), inset 0 0 0 1.5px #3d3830, inset 0 0 0 3px #11100d; justify-self: end; }
+.vx-screen { position: relative; height: 100%; border-radius: calc(var(--pw) * .14); overflow: hidden; background: #000; }
+.vx-island { position: absolute; z-index: 4; top: 2.2%; left: 50%; width: 31%; height: 3.6%; transform: translateX(-50%); border-radius: 99px; background: #000; }
+.vx-stories { position: absolute; left: 0; right: 0; top: 8.4%; bottom: auto; aspect-ratio: 9 / 16; border-radius: 10px; overflow: hidden; }
+.vx-bars { position: absolute; z-index: 3; top: 8px; left: 8px; right: 8px; display: flex; gap: 2px; }
+.vx-screen::after { content: ''; position: absolute; left: 6%; right: 6%; bottom: 3.6%; height: 5.4%; border-radius: 99px; border: 1px solid rgba(255,255,255,.28); }
+
+.vx-sticker { --s: 120px; }
+.vx-vids { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px; }
+.vx-vids .vx-vid.vv-vid-thumb { width: auto; }
+.vx-storyvids { margin-top: clamp(56px, 6vw, 88px); padding: clamp(36px, 4vw, 56px) clamp(24px, 4vw, 56px); border-radius: 28px; background: var(--paper-2); }
+.vx-quote { margin: 0 auto clamp(32px, 3.5vw, 48px); max-width: 34em; text-align: center; }
+.vx-quote p { margin: 0; font-weight: 300; font-size: clamp(19px, 1.7vw, 24px); line-height: 1.4; color: var(--ink); }
+.vx-book .guide > * { max-width: 380px; }
+
+@media (max-width: 1100px) {
+  .vx-open-grid { grid-template-columns: 1fr; row-gap: 48px; }
+}
+@media (max-width: 960px) {
+  .vx-ch--stories .vx-two { grid-template-columns: 1fr; }
+  .vx-phone { justify-self: center; --pw: min(270px, 72vw); }
+  .vx-thumbs { display: none; }
+  .vx-feed { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .vx-vids { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 560px) {
+  .vx-toc { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .vx-feed { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .vx-vids { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+}
+
+/* ── round 3: boxed chapters alternate with open ones, one stacked head everywhere, the stories as a deck ── */
+.vx-box { position: relative; border-radius: 28px; background: var(--paper-2); padding: clamp(36px, 4.5vw, 72px); }
+.vx-head { max-width: 560px; margin-bottom: clamp(36px, 4vw, 56px); }
+.vx-head .vx-body { margin-top: 22px; }
+.vx-two .vx-head, .vx-head--table { margin-bottom: 0; }
+.vx-fig { font-size: clamp(52px, 5.4vw, 88px); }
+#audience .vx-link { margin-top: 28px; }
+.vx-two--book { align-items: center; }
+.vx-book .guide { justify-content: center; }
+.vx-subfig { font-family: var(--display); font-weight: 400; font-size: clamp(34px, 3.4vw, 52px); line-height: 1; text-align: center; color: var(--ink); margin: 0 0 18px; }
+.vx-storyvids .vx-quote p { font-size: 15px; line-height: 1.7; color: #3d382f; }
+.vx-storyvids .vx-quote { max-width: 46ch; }
+.vx-storyvids .vx-subfig, .vx-storyvids .vx-quote { text-align: left; margin-left: 0; }
+
+#guidelines { display: block; }
+#guidelines .guide { justify-content: center; }
+/* stories: the card itself, with the one before and after tucked behind it */
+.vx-phone { --pw: clamp(250px, 21vw, 300px); position: relative; width: var(--pw); aspect-ratio: auto; padding: 0; border-radius: 0; background: none; box-shadow: none; justify-self: center; margin-inline: calc(var(--pw) * .42); }
+.vx-screen { height: auto; aspect-ratio: 9 / 16; border-radius: 16px; background: #0c1420; z-index: 2; box-shadow: 0 40px 80px -36px rgba(40,30,20,.6); }
+.vx-screen::after { display: none; }
+.vx-stories { top: 0; bottom: 0; aspect-ratio: auto; border-radius: 0; }
+.vx-bars { top: 10px; left: 10px; right: 10px; }
+.vx-peek { position: absolute; z-index: 1; top: 50%; width: 82%; aspect-ratio: 9 / 16; border-radius: 14px; overflow: hidden; background: #d9d2c5; cursor: pointer; opacity: .5;
+           transition: opacity .35s var(--ease), transform .5s var(--ease); }
+.vx-peek img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.vx-peek--prev { left: 0; transform: translate(-46%, -50%); }
+.vx-peek--next { right: 0; transform: translate(46%, -50%); }
+.vx-peek:hover { opacity: .8; }
+.vx-peek--prev:hover { transform: translate(-50%, -50%); }
+.vx-peek--next:hover { transform: translate(50%, -50%); }
+@media (max-width: 960px) {
+  .vx-phone { --pw: min(250px, 62vw); margin-inline: auto; }
+  .vx-peek { width: 70%; }
+  .vx-peek--prev { transform: translate(-40%, -50%); } .vx-peek--next { transform: translate(40%, -50%); }
+  .vx-box { padding: 28px 22px; border-radius: 22px; }
+}
+
+/* ── round 4: a wider deck, bigger stickers ── */
+.vx-ch--stories .vx-two { grid-template-columns: minmax(0, 440px) auto; column-gap: 48px; max-width: none; }
+.vx-phone { --pw: clamp(200px, 16.5vw, 240px); margin-inline: calc(var(--pw) * .82); }
+.vx-peek { left: 50%; right: auto; width: 80%; }
+.vx-peek--prev  { transform: translate(calc(-50% - var(--pw) * .5), -50%); }
+.vx-peek--next  { transform: translate(calc(-50% + var(--pw) * .5), -50%); }
+.vx-peek--prev2, .vx-peek--next2 { width: 64%; opacity: .3; z-index: 0; }
+.vx-peek--prev2 { transform: translate(calc(-50% - var(--pw) * .9), -50%); }
+.vx-peek--next2 { transform: translate(calc(-50% + var(--pw) * .9), -50%); }
+.vx-peek--prev:hover  { transform: translate(calc(-50% - var(--pw) * .56), -50%); }
+.vx-peek--next:hover  { transform: translate(calc(-50% + var(--pw) * .56), -50%); }
+.vx-table { height: clamp(620px, 52vw, 760px); }
+@media (max-width: 960px) {
+  .vx-ch--stories .vx-two { grid-template-columns: 1fr; }
+  .vx-phone { --pw: min(200px, 50vw); margin-inline: auto; }
+  .vx-peek--prev2, .vx-peek--next2 { display: none; }
+}
+
+/* ── round 5: stories as a grid like the feed ── */
+.vx-feed .vx-post--story { aspect-ratio: 9 / 16; }
+
+/* ── previous / next project ── */
+/* small phones: the header title eases down so long words never clip */
+@media (max-width: 400px) { .vid-title { font-size: min(56px, 14vw); } }
+.vx-pnav { --wrapw: 1240px; display: grid; grid-template-columns: 1fr 1fr; gap: 16px; padding-bottom: clamp(64px, 6vw, 96px); }
+.vx-pn { position: relative; isolation: isolate; overflow: hidden; display: flex; flex-direction: column; justify-content: flex-end; gap: 8px; min-height: clamp(200px, 18vw, 260px);
+         padding: clamp(28px, 3vw, 44px); border-radius: 28px; background: var(--paper-2); color: var(--ink); text-decoration: none; }
+.vx-pn--prev { align-items: flex-start; }
+.vx-pn--next { align-items: flex-end; text-align: right; }
+.vx-pn .pnav-bg { position: absolute; inset: 0; z-index: -1; opacity: .16; transition: opacity .6s var(--ease), transform 1.2s cubic-bezier(.2,.7,.2,1); }
+.vx-pn:hover .pnav-bg, .vx-pn:focus-visible .pnav-bg { opacity: .42; transform: scale(1.04); }
+.vx-pn-dir { font-size: 10px; font-weight: 500; letter-spacing: .18em; text-transform: uppercase; color: var(--ink-dim); }
+.vx-pn-title { font-family: var(--display); font-weight: 400; font-size: clamp(22px, 2.1vw, 32px); line-height: 1; text-transform: uppercase; letter-spacing: .02em;
+               background: linear-gradient(transparent 58%, var(--hl) 58%, var(--hl) 92%, transparent 92%) no-repeat; background-size: 0% 100%; transition: background-size .55s var(--ease); }
+.vx-pn--next .vx-pn-title { background-position: right; }
+.vx-pn:hover .vx-pn-title, .vx-pn:focus-visible .vx-pn-title { background-size: 100% 100%; }
+.vx-pn-type { font-size: 11px; color: var(--ink-dim); }
+/* the film stays inside the card, under a dark veil so the words read white on top */
+.vx-pn { background: #1d1f24; }
+.vx-pn .pnav-bg { opacity: .9; }
+.vx-pn:hover .pnav-bg, .vx-pn:focus-visible .pnav-bg { opacity: 1; }
+.vx-pn::after { content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none; transition: opacity .6s var(--ease);
+  background: linear-gradient(to top, rgba(12,14,18,.86) 0%, rgba(12,14,18,.6) 50%, rgba(12,14,18,.36) 100%); }
+.vx-pn:hover::after, .vx-pn:focus-visible::after { opacity: .82; }
+.vx-pn-dir, .vx-pn-type { color: rgba(255,255,255,.78); }
+.vx-pn-title { color: #fff; --hl: rgba(0,87,255,.55); }
+@media (max-width: 760px) {
+  .vx-pnav { grid-template-columns: 1fr; }
+  .vx-pn--next { align-items: flex-start; text-align: left; }
+}
+
+/* ── sets of six, with dots ── */
+.vx-feed .vx-post[hidden] { display: none; }
+.vx-feed .vx-post { transition: opacity .42s ease; }
+.vx-feed .vx-post.is-out { opacity: 0; }
+.vx-dots { display: flex; justify-content: center; gap: 10px; margin-top: 28px; }
+.vx-dot { all: unset; cursor: pointer; width: 8px; height: 8px; border-radius: 99px; background: rgba(23,20,15,.2); transition: width .4s var(--ease), background .3s; }
+.vx-dot:hover { background: rgba(23,20,15,.42); }
+.vx-dot.is-on { width: 26px; background: var(--blue); }
+.vx-dot:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
+/* full-screen viewer: step through every post (or every story) with arrows, keys, a swipe, or a tap on the picture */
+.vx-lb { position: fixed; inset: 0; z-index: 9999; display: grid; place-items: center; background: rgba(14,13,11,.94); }
+.vx-lb[hidden] { display: none; }
+.vx-lb video[hidden], .vx-lb img[hidden] { display: none; }
+.vx-lb video, .vx-lb img { max-width: 86vw; max-height: 84vh; object-fit: contain; border-radius: 6px; cursor: pointer; user-select: none; -webkit-user-select: none; }
+.vx-lb button { all: unset; position: absolute; cursor: pointer; color: rgba(255,255,255,.7); font-size: 26px; line-height: 1; padding: 14px; transition: color .2s; }
+.vx-lb button:hover, .vx-lb button:focus-visible { color: #fff; }
+.vx-lb .vx-lb-x { top: 18px; right: 22px; font-size: 34px !important; }
+.vx-lb .vx-lb-prev { left: 18px; top: 50%; transform: translateY(-50%); }
+.vx-lb .vx-lb-next { right: 18px; top: 50%; transform: translateY(-50%); }
+.vx-lb-n { position: absolute; bottom: 22px; left: 0; right: 0; margin: 0; text-align: center; font-size: 11px; letter-spacing: .18em; color: rgba(255,255,255,.6); }
+@media (max-width: 600px) { .vx-lb .vx-lb-prev, .vx-lb .vx-lb-next { top: auto; bottom: 10px; transform: none; } }
+</style>
+<link rel="stylesheet" href="../transitions.css?v=5">
+<link rel="stylesheet" href="../theme.css?v=4">
+<script src="../theme.js?v=3"></script>
+<script src="../transitions.js?v=2"></script>
 </head>
 <body>
 
 <nav>
-  <a href="/" class="nav-logo">Maxwell Purwin</a>
+  <a href="../" class="nav-logo">Maxwell Purwin</a>
   <ul class="nav-links">
-    <li><a href="/#work">Work</a></li>
-    <li><a href="/about/">About</a></li>
+    <li><a href="../#work">Work</a></li>
+    <li><a href="../about/">About</a></li>
   </ul>
 </nav>
 
-<!-- HERO -->
-<section class="hero">
+<!-- HEADER: one header, the project film full bleed with the name on it -->
+<header class="vid-hero" id="bandHero">
   <div class="hero-bg" id="vv-hero-bg"><video autoplay muted loop playsinline preload="auto" aria-hidden="true" poster="https://res.cloudinary.com/dfscbinjh/video/upload/so_0,q_auto,f_jpg,w_1920,c_limit/v1792857967/VV_Header_Website_kiizb4.jpg"><source src="https://res.cloudinary.com/dfscbinjh/video/upload/q_auto,w_1920,c_limit/v1792857967/VV_Header_Website_kiizb4.mp4" type="video/mp4"></video></div>
-  <div class="hero-scrim"></div>
-  <div class="hero-content">
-    <p class="hero-eyebrow">Social Media &amp; Content Strategy</p>
-    <h1 class="hero-title">Virgin<br>Voyages</h1>
-    <div class="hero-foot">
-      <p class="hero-desc">Directing visual identity and creative production across all social platforms for one of the most distinctive brands in modern travel.</p>
-      <div class="hero-tags">
-        <span class="hero-tag">2021 &ndash; Present</span>
-        <span class="hero-tag">Creative Manager</span>
+  <h1 class="vid-title">Virgin<br>Voyages<span class="vid-sub">Social Media &amp; Content Strategy</span></h1>
+</header>
+
+<div class="sheet">
+<main class="vx">
+
+  <!-- opening: one sentence, then the contents, which double as the results -->
+  <section class="vx-open" aria-label="Overview"><div class="vx-wrap vx-open-grid">
+    <p class="vx-lede">Directing visual identity and creative production across all social platforms for one of the most distinctive brands in modern travel.</p>
+    <ol class="vx-toc">
+      <li><a href="#audience"><span class="vx-toc-f">2M+</span><span class="vx-toc-c">Total audience</span></a></li>
+      <li><a href="#engagement"><span class="vx-toc-f">+40%</span><span class="vx-toc-c">Engagement, year over year</span></a></li>
+      <li><a href="#giphy"><span class="vx-toc-f">94.6M+</span><span class="vx-toc-c">Views on GIPHY</span></a></li>
+      <li><a href="#production"><span class="vx-toc-f">+132%</span><span class="vx-toc-c">Creative output</span></a></li>
+      <li><a href="#workflow"><span class="vx-toc-f">20%</span><span class="vx-toc-c">Faster turnaround</span></a></li>
+      <li><a href="#guidelines"><span class="vx-toc-f">1</span><span class="vx-toc-c">Source of truth</span></a></li>
+    </ol>
+  </div></section>
+
+  <!-- 01 the feed, laid out as a grid, the way it lives on a profile -->
+  <section class="vx-ch" id="audience"><div class="vx-wrap"><div class="vx-box">
+    <header class="vx-head">
+      <p class="vx-kick">Audience growth</p>
+        <h2 class="vx-fig">350K <svg class="vx-arrow" viewBox="0 0 64 24" aria-hidden="true"><path d="M2 12h58M50 3l10 9-10 9" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr-only"> to </span> <span class="tick" data-from="350000" data-to="2000000" data-fmt="aud">2M+</span></h2>
+      <p class="vx-body">Four ship launches: three as a designer, one as Creative Manager. By Brilliant Lady we weren&rsquo;t just announcing launches, we were bringing people along for them, from the first countdown to maiden-voyage moments in New York City. In between, I chased trends and tested new formats to lead the cruise industry on social, not follow it.</p>
+    </header>
+    <div class="vx-feed" id="vxFeed">
+        <button class="vx-post" type="button" aria-label="Open Sea Ibiza"><img decoding="async" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="https://res.cloudinary.com/dfscbinjh/image/upload/f_auto,q_auto,w_800,c_limit/01_sea_ibiza" data-full="https://res.cloudinary.com/dfscbinjh/image/upload/f_auto,q_auto,w_1600,c_limit/01_sea_ibiza" data-local="/images/vv infeed/01_sea ibiza.png" alt="Sea Ibiza"></button>
+        <button class="vx-post" type="button" aria-label="Open Bar Tab"><img decoding="async" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="https://res.cloudinary.com/dfscbinjh/image/upload/f_auto,q_auto,w_800,c_limit/02_bar_tab" data-full="https://res.cloudinary.com/dfscbinjh/image/upload/f_auto,q_auto,w_1600,c_limit/02_bar_tab" data-local="/images/vv infeed/02_bar tab.png" alt="Bar Tab"></button>
+        <button class="vx-post" type="button" aria-label="Open With Love for Our Oceans"><img decoding="async" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="https://res.cloudinary.com/dfscbinjh/image/upload/f_auto,q_auto,w_800,c_limit/03_wlf_oceans" data-full="https://res.cloudinary.com/dfscbinjh/image/upload/f_auto,q_auto,w_1600,c_limit/03_wlf_oceans" data-local="/images/vv infeed/03_wlf oceans.png" alt="With Love for Our Oceans"></button>
+        <button class="vx-post" type="button" aria-label="Open Aruba"><img decoding="async" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="https://res.cloudinary.com/dfscbinjh/image/upload/f_auto,q_auto,w_800,c_limit/04_aruba" data-full="https://res.cloudinary.com/dfscbinjh/image/upload/f_auto,q_auto,w_1600,c_limit/04_aruba" data-local="/images/vv infeed/04_aruba.png" alt="Aruba"></button>
+        <button class="vx-post" type="button" aria-label="Open Vision Board Cover"><img decoding="async" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="https://res.cloudinary.com/dfscbinjh/image/upload/f_auto,q_auto,w_800,c_limit/Vision_Board_01_Cover" data-full="https://res.cloudinary.com/dfscbinjh/image/upload/f_auto,q_auto,w_1600,c_limit/Vision_Board_01_Cover" data-local="/images/vv infeed/Vision Board_01_Cover.png" alt="Vision Board Cover"></button>
+        <button class="vx-post" type="button" aria-label="Open Set It to Silent"><img decoding="async" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="https://res.cloudinary.com/dfscbinjh/image/upload/f_auto,q_auto,w_800,c_limit/07_set_it_to_silent" data-full="https://res.cloudinary.com/dfscbinjh/image/upload/f_auto,q_auto,w_1600,c_limit/07_set_it_to_silent" data-local="/images/vv infeed/07_set it to silent.png" alt="Set It to Silent"></button>
+        <button class="vx-post" type="button" aria-label="Open Sea Days Intro"><img decoding="async" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="https://res.cloudinary.com/dfscbinjh/image/upload/f_auto,q_auto,w_800,c_limit/14_sea_days_intro" data-full="https://res.cloudinary.com/dfscbinjh/image/upload/f_auto,q_auto,w_1600,c_limit/14_sea_days_intro" data-local="/images/vv infeed/14_sea days intro.png" alt="Sea Days Intro"></button>
+        <button class="vx-post" type="button" aria-label="Open Sea Days 2"><img decoding="async" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="https://res.cloudinary.com/dfscbinjh/image/upload/fl_lossy,q_auto,w_800,c_limit/16_sea_days_2.gif" data-full="https://res.cloudinary.com/dfscbinjh/image/upload/fl_lossy,q_auto,w_1600,c_limit/16_sea_days_2.gif" data-local="/images/vv infeed/16_sea days 2.gif" alt="Sea Days 2"></button>
+        <button class="vx-post" type="button" aria-label="Open BL Tour"><img decoding="async" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="https://res.cloudinary.com/dfscbinjh/image/upload/f_auto,q_auto,w_800,c_limit/08_bl_tour" data-full="https://res.cloudinary.com/dfscbinjh/image/upload/f_auto,q_auto,w_1600,c_limit/08_bl_tour" data-local="/images/vv infeed/08_bl tour.png" alt="BL Tour"></button>
+        <button class="vx-post" type="button" aria-label="Open Vacation"><img decoding="async" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="https://res.cloudinary.com/dfscbinjh/image/upload/f_auto,q_auto,w_800,c_limit/11_vacation" data-full="https://res.cloudinary.com/dfscbinjh/image/upload/f_auto,q_auto,w_1600,c_limit/11_vacation" data-local="/images/vv infeed/11_vacation.png" alt="Vacation"></button>
+        <button class="vx-post" type="button" aria-label="Open Mermaids Intro"><video class="vx-anim" muted loop playsinline autoplay preload="none" aria-hidden="true" poster="https://res.cloudinary.com/dfscbinjh/video/upload/so_0,q_auto,f_jpg,w_800,c_limit/12_mermaids_intro.jpg" data-src="https://res.cloudinary.com/dfscbinjh/video/upload/q_auto,w_800,c_limit/12_mermaids_intro.mp4" data-full="https://res.cloudinary.com/dfscbinjh/video/upload/q_auto/12_mermaids_intro.mp4" data-local="/images/vv infeed/12_mermaids intro.mp4" data-alt="Mermaids Intro"></video></button>
+        <button class="vx-post" type="button" aria-label="Open Mermaids"><video class="vx-anim" muted loop playsinline autoplay preload="none" aria-hidden="true" poster="https://res.cloudinary.com/dfscbinjh/video/upload/so_0,q_auto,f_jpg,w_800,c_limit/13_mermaids_sl.jpg" data-src="https://res.cloudinary.com/dfscbinjh/video/upload/q_auto,w_800,c_limit/13_mermaids_sl.mp4" data-full="https://res.cloudinary.com/dfscbinjh/video/upload/q_auto/13_mermaids_sl.mp4" data-local="/images/vv infeed/13_mermaids sl.mp4" data-alt="Mermaids"></video></button>
+    </div>
+  </div></div></section>
+
+  <!-- 02 stories, played the way people saw them: tap through, one at a time -->
+  <section class="vx-ch" id="engagement"><div class="vx-wrap">
+    <header class="vx-head">
+      <p class="vx-kick">Year-over-year engagement growth</p>
+      <h2 class="vx-fig"><span class="tick" data-to="40" data-pre="+" data-suf="%">+40%</span></h2>
+      <p class="vx-body">Reach only matters if people respond. Every story here was built to be tapped, answered or shared: quizzes, launch countdowns, Sailor Reviews and creative series using every new feature.</p>
+    </header>
+    <div class="vx-feed" id="vxStoryGrid">
+        <button class="vx-post vx-post--story" type="button" aria-label="Open Miami 305"><img decoding="async" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="https://res.cloudinary.com/dfscbinjh/image/upload/f_auto,q_auto,w_600,c_limit/01_Miami_305" data-full="https://res.cloudinary.com/dfscbinjh/image/upload/f_auto,q_auto,w_1600,c_limit/01_Miami_305" data-local="/images/vv stories/01_Miami 305.png" alt="Miami 305"></button>
+        <button class="vx-post vx-post--story" type="button" aria-label="Open Miami 305 Outro"><img decoding="async" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="https://res.cloudinary.com/dfscbinjh/image/upload/f_auto,q_auto,w_600,c_limit/02_Miami_305_Outro" data-full="https://res.cloudinary.com/dfscbinjh/image/upload/f_auto,q_auto,w_1600,c_limit/02_Miami_305_Outro" data-local="/images/vv stories/02_Miami 305 Outro.png" alt="Miami 305 Outro"></button>
+        <button class="vx-post vx-post--story" type="button" aria-label="Open BL LA Playlist"><img decoding="async" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="https://res.cloudinary.com/dfscbinjh/image/upload/f_auto,q_auto,w_600,c_limit/20_BL_LA_Playlist" data-full="https://res.cloudinary.com/dfscbinjh/image/upload/f_auto,q_auto,w_1600,c_limit/20_BL_LA_Playlist" data-local="/images/vv stories/20_BL LA Playlist.png" alt="BL LA Playlist"></button>
+        <button class="vx-post vx-post--story" type="button" aria-label="Open Resolutions Poll"><img decoding="async" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="https://res.cloudinary.com/dfscbinjh/image/upload/f_auto,q_auto,w_600,c_limit/Resolutions_IGS_1" data-full="https://res.cloudinary.com/dfscbinjh/image/upload/f_auto,q_auto,w_1600,c_limit/Resolutions_IGS_1" data-local="/images/vv stories/Resolutions IGS 1.jpg" alt="Resolutions Poll"></button>
+        <button class="vx-post vx-post--story" type="button" aria-label="Open Sailor Reviews Cover"><video class="vx-anim" muted loop playsinline autoplay preload="none" aria-hidden="true" poster="https://res.cloudinary.com/dfscbinjh/video/upload/so_0,q_auto,f_jpg,w_600,c_limit/14_Sailor_Reviews_COVER_3.jpg" data-src="https://res.cloudinary.com/dfscbinjh/video/upload/q_auto,w_600,c_limit/14_Sailor_Reviews_COVER_3.mp4" data-full="https://res.cloudinary.com/dfscbinjh/video/upload/q_auto/14_Sailor_Reviews_COVER_3.mp4" data-local="/images/vv stories/14_Sailor Reviews_COVER_3.mp4" data-alt="Sailor Reviews Cover"></video></button>
+        <button class="vx-post vx-post--story" type="button" aria-label="Open Sailor Reviews 4"><video class="vx-anim" muted loop playsinline autoplay preload="none" aria-hidden="true" poster="https://res.cloudinary.com/dfscbinjh/video/upload/so_0,q_auto,f_jpg,w_600,c_limit/15_Sailor_Reviews_4.jpg" data-src="https://res.cloudinary.com/dfscbinjh/video/upload/q_auto,w_600,c_limit/15_Sailor_Reviews_4.mp4" data-full="https://res.cloudinary.com/dfscbinjh/video/upload/q_auto/15_Sailor_Reviews_4.mp4" data-local="/images/vv stories/15_Sailor Reviews_4.mp4" data-alt="Sailor Reviews 4"></video></button>
+        <button class="vx-post vx-post--story" type="button" aria-label="Open WLF Intro"><img decoding="async" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="https://res.cloudinary.com/dfscbinjh/image/upload/f_auto,q_auto,w_600,c_limit/03_WLF_intro" data-full="https://res.cloudinary.com/dfscbinjh/image/upload/f_auto,q_auto,w_1600,c_limit/03_WLF_intro" data-local="/images/vv stories/03_WLF intro.png" alt="WLF Intro"></button>
+        <button class="vx-post vx-post--story" type="button" aria-label="Open WLF Outro"><img decoding="async" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="https://res.cloudinary.com/dfscbinjh/image/upload/f_auto,q_auto,w_600,c_limit/04_WLF_outro" data-full="https://res.cloudinary.com/dfscbinjh/image/upload/f_auto,q_auto,w_1600,c_limit/04_WLF_outro" data-local="/images/vv stories/04_WLF outro.png" alt="WLF Outro"></button>
+        <button class="vx-post vx-post--story" type="button" aria-label="Open BL Countdown"><img decoding="async" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="https://res.cloudinary.com/dfscbinjh/image/upload/f_auto,q_auto,w_600,c_limit/12_BL_countdown" data-full="https://res.cloudinary.com/dfscbinjh/image/upload/f_auto,q_auto,w_1600,c_limit/12_BL_countdown" data-local="/images/vv stories/12_BL countdown.png" alt="BL Countdown"></button>
+        <button class="vx-post vx-post--story" type="button" aria-label="Open AUS Animation"><video class="vx-anim" muted loop playsinline autoplay preload="none" aria-hidden="true" poster="https://res.cloudinary.com/dfscbinjh/video/upload/so_0,q_auto,f_jpg,w_600,c_limit/10_AUS_animation.jpg" data-src="https://res.cloudinary.com/dfscbinjh/video/upload/q_auto,w_600,c_limit/10_AUS_animation.mp4" data-full="https://res.cloudinary.com/dfscbinjh/video/upload/q_auto/10_AUS_animation.mp4" data-local="/images/vv stories/10_AUS animation.mp4" data-alt="AUS Animation"></video></button>
+        <button class="vx-post vx-post--story" type="button" aria-label="Open Pi or Lie Intro"><img decoding="async" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="https://res.cloudinary.com/dfscbinjh/image/upload/f_auto,q_auto,w_600,c_limit/17_Pi_or_Lie_Intro" data-full="https://res.cloudinary.com/dfscbinjh/image/upload/f_auto,q_auto,w_1600,c_limit/17_Pi_or_Lie_Intro" data-local="/images/vv stories/17_Pi or Lie Intro.png" alt="Pi or Lie Intro"></button>
+        <button class="vx-post vx-post--story" type="button" aria-label="Open Pi or Lie Question"><img decoding="async" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="https://res.cloudinary.com/dfscbinjh/image/upload/f_auto,q_auto,w_600,c_limit/18_Pi_or_Lie_Question" data-full="https://res.cloudinary.com/dfscbinjh/image/upload/f_auto,q_auto,w_1600,c_limit/18_Pi_or_Lie_Question" data-local="/images/vv stories/18_Pi or Lie Question.png" alt="Pi or Lie Question"></button>
+        <button class="vx-post vx-post--story" type="button" aria-label="Open Marv Voyages Intro"><img decoding="async" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="https://res.cloudinary.com/dfscbinjh/image/upload/f_auto,q_auto,w_600,c_limit/21_Marv_Voayges_Intro" data-full="https://res.cloudinary.com/dfscbinjh/image/upload/f_auto,q_auto,w_1600,c_limit/21_Marv_Voayges_Intro" data-local="/images/vv stories/21_Marv Voayges Intro.png" alt="Marv Voyages Intro"></button>
+        <button class="vx-post vx-post--story" type="button" aria-label="Open Marv Voyages 2"><img decoding="async" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="https://res.cloudinary.com/dfscbinjh/image/upload/f_auto,q_auto,w_600,c_limit/23_Marv_Voyages_2" data-full="https://res.cloudinary.com/dfscbinjh/image/upload/f_auto,q_auto,w_1600,c_limit/23_Marv_Voyages_2" data-local="/images/vv stories/23_Marv Voyages 2.png" alt="Marv Voyages 2"></button>
+        <button class="vx-post vx-post--story" type="button" aria-label="Open Athens to Portsmouth"><img decoding="async" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="https://res.cloudinary.com/dfscbinjh/image/upload/f_auto,q_auto,w_600,c_limit/09_athens_to_portsmouth" data-full="https://res.cloudinary.com/dfscbinjh/image/upload/f_auto,q_auto,w_1600,c_limit/09_athens_to_portsmouth" data-local="/images/vv stories/09_athens to portsmouth.png" alt="Athens to Portsmouth"></button>
+        <button class="vx-post vx-post--story" type="button" aria-label="Open Sailing Club Extension"><video class="vx-anim" muted loop playsinline autoplay preload="none" aria-hidden="true" poster="https://res.cloudinary.com/dfscbinjh/video/upload/so_0,q_auto,f_jpg,w_600,c_limit/Sailing_Club_Extension_Animated_4.jpg" data-src="https://res.cloudinary.com/dfscbinjh/video/upload/q_auto,w_600,c_limit/Sailing_Club_Extension_Animated_4.mp4" data-full="https://res.cloudinary.com/dfscbinjh/video/upload/q_auto/Sailing_Club_Extension_Animated_4.mp4" data-local="/images/vv stories/Sailing Club Extension_Animated_4.mp4" data-alt="Sailing Club Extension"></video></button>
+        <button class="vx-post vx-post--story" type="button" aria-label="Open Word on the Sea"><img decoding="async" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="https://res.cloudinary.com/dfscbinjh/image/upload/f_auto,q_auto,w_600,c_limit/11_word_on_the_sea" data-full="https://res.cloudinary.com/dfscbinjh/image/upload/f_auto,q_auto,w_1600,c_limit/11_word_on_the_sea" data-local="/images/vv stories/11_word on the sea.png" alt="Word on the Sea"></button>
+        <button class="vx-post vx-post--story" type="button" aria-label="Open Eat and Drink"><img decoding="async" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="https://res.cloudinary.com/dfscbinjh/image/upload/f_auto,q_auto,w_600,c_limit/13_eat_and_drink" data-full="https://res.cloudinary.com/dfscbinjh/image/upload/f_auto,q_auto,w_1600,c_limit/13_eat_and_drink" data-local="/images/vv stories/13_eat and drink.png" alt="Eat and Drink"></button>
+    </div>
+  </div></section>
+
+  <!-- 03 the stickers, loose on the table: pick them up and move them -->
+  <section class="vx-ch" id="giphy"><div class="vx-wrap">
+    <div class="vx-table" id="vxTable">
+      <header class="vx-head vx-head--table">
+        <p class="vx-kick">Views on GIPHY</p>
+        <h2 class="vx-fig"><span class="tick" data-to="94.6" data-dec="1" data-suf="M+">94.6M+</span></h2>
+        <p class="vx-body">I&rsquo;ve designed and animated more than 150 GIF stickers for launches, events and holidays. They run in our own stories and live on GIPHY, where anyone can add Virgin Voyages to their posts.</p>
+        <p class="vx-hint">Drag the stickers around.</p>
+      </header>
+        <div class="vx-sticker" style="--x:52%;--y:10%;--s:170px;--r:-6deg"><img decoding="async" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="https://res.cloudinary.com/dfscbinjh/image/upload/fl_lossy,q_auto,w_400,c_limit/01_BL_NYC_NYC_LOCK_UP_Sticker_1.gif" data-full="https://res.cloudinary.com/dfscbinjh/image/upload/fl_lossy,q_auto,w_1600,c_limit/01_BL_NYC_NYC_LOCK_UP_Sticker_1.gif" data-local="/images/vv gifs/01_BL NYC_NYC LOCK UP_Sticker_1.gif" alt="BL NYC Lock Up"></div>
+        <div class="vx-sticker" style="--x:70%;--y:6%;--s:150px;--r:5deg"><img decoding="async" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="https://res.cloudinary.com/dfscbinjh/image/upload/fl_lossy,q_auto,w_400,c_limit/02_BL_NYC_BRILLIANT_Sticker_1.gif" data-full="https://res.cloudinary.com/dfscbinjh/image/upload/fl_lossy,q_auto,w_1600,c_limit/02_BL_NYC_BRILLIANT_Sticker_1.gif" data-local="/images/vv gifs/02_BL NYC_BRILLIANT_Sticker_1.gif" alt="Brilliant"></div>
+        <div class="vx-sticker" style="--x:86%;--y:16%;--s:140px;--r:-3deg"><img decoding="async" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="https://res.cloudinary.com/dfscbinjh/image/upload/fl_lossy,q_auto,w_400,c_limit/03_BL_MIA_Flamingo_Sticker_1.gif" data-full="https://res.cloudinary.com/dfscbinjh/image/upload/fl_lossy,q_auto,w_1600,c_limit/03_BL_MIA_Flamingo_Sticker_1.gif" data-local="/images/vv gifs/03_BL MIA Flamingo_Sticker_1.gif" alt="BL MIA Flamingo"></div>
+        <div class="vx-sticker" style="--x:58%;--y:40%;--s:150px;--r:4deg"><img decoding="async" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="https://res.cloudinary.com/dfscbinjh/image/upload/fl_lossy,q_auto,w_400,c_limit/04_BL_MIA_No_Kids_Sticker_1.gif" data-full="https://res.cloudinary.com/dfscbinjh/image/upload/fl_lossy,q_auto,w_1600,c_limit/04_BL_MIA_No_Kids_Sticker_1.gif" data-local="/images/vv gifs/04_BL MIA No Kids_Sticker_1.gif" alt="No Kids"></div>
+        <div class="vx-sticker" style="--x:76%;--y:36%;--s:175px;--r:-5deg"><img decoding="async" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="https://res.cloudinary.com/dfscbinjh/image/upload/fl_lossy,q_auto,w_400,c_limit/05_AUS_GDay_Sticker_1.gif" data-full="https://res.cloudinary.com/dfscbinjh/image/upload/fl_lossy,q_auto,w_1600,c_limit/05_AUS_GDay_Sticker_1.gif" data-local="/images/vv gifs/05_AUS_GDay_Sticker_1.gif" alt="G'Day"></div>
+        <div class="vx-sticker" style="--x:91%;--y:52%;--s:130px;--r:7deg"><img decoding="async" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="https://res.cloudinary.com/dfscbinjh/image/upload/fl_lossy,q_auto,w_400,c_limit/06_AUS_Kangaroo_Sign_Sticker_1.gif" data-full="https://res.cloudinary.com/dfscbinjh/image/upload/fl_lossy,q_auto,w_1600,c_limit/06_AUS_Kangaroo_Sign_Sticker_1.gif" data-local="/images/vv gifs/06_AUS_Kangaroo Sign_Sticker_1.gif" alt="Kangaroo Sign"></div>
+        <div class="vx-sticker" style="--x:48%;--y:66%;--s:140px;--r:3deg"><img decoding="async" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="https://res.cloudinary.com/dfscbinjh/image/upload/fl_lossy,q_auto,w_400,c_limit/07_AUS_NWV_Stamp_Sticker_1.gif" data-full="https://res.cloudinary.com/dfscbinjh/image/upload/fl_lossy,q_auto,w_1600,c_limit/07_AUS_NWV_Stamp_Sticker_1.gif" data-local="/images/vv gifs/07_AUS_NWV_Stamp_Sticker_1.gif" alt="NWV Stamp"></div>
+        <div class="vx-sticker" style="--x:64%;--y:70%;--s:165px;--r:-4deg"><img decoding="async" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="https://res.cloudinary.com/dfscbinjh/image/upload/fl_lossy,q_auto,w_400,c_limit/08_Opa_Ahoy_Sticker_2.gif" data-full="https://res.cloudinary.com/dfscbinjh/image/upload/fl_lossy,q_auto,w_1600,c_limit/08_Opa_Ahoy_Sticker_2.gif" data-local="/images/vv gifs/08_Opa Ahoy Sticker_2.gif" alt="Opa Ahoy"></div>
+        <div class="vx-sticker" style="--x:81%;--y:72%;--s:150px;--r:6deg"><img decoding="async" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="https://res.cloudinary.com/dfscbinjh/image/upload/fl_lossy,q_auto,w_400,c_limit/09_RL_Mermaid_1.gif" data-full="https://res.cloudinary.com/dfscbinjh/image/upload/fl_lossy,q_auto,w_1600,c_limit/09_RL_Mermaid_1.gif" data-local="/images/vv gifs/09_RL_Mermaid_1.gif" alt="Mermaid"></div>
+        <div class="vx-sticker" style="--x:13%;--y:85%;--s:120px;--r:-8deg"><img decoding="async" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="https://res.cloudinary.com/dfscbinjh/image/upload/fl_lossy,q_auto,w_400,c_limit/10_Sea_You_In_Greece_Sticker_2_White.gif" data-full="https://res.cloudinary.com/dfscbinjh/image/upload/fl_lossy,q_auto,w_1600,c_limit/10_Sea_You_In_Greece_Sticker_2_White.gif" data-local="/images/vv gifs/10_Sea You In Greece Sticker_2_White.gif" alt="Sea You In Greece"></div>
+        <div class="vx-sticker" style="--x:30%;--y:74%;--s:135px;--r:5deg"><img decoding="async" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="https://res.cloudinary.com/dfscbinjh/image/upload/fl_lossy,q_auto,w_400,c_limit/11_Scarlet_Fright_Night_Sticker_2.gif" data-full="https://res.cloudinary.com/dfscbinjh/image/upload/fl_lossy,q_auto,w_1600,c_limit/11_Scarlet_Fright_Night_Sticker_2.gif" data-local="/images/vv gifs/11_Scarlet Fright Night_Sticker_2.gif" alt="Scarlet Fright Night"></div>
+        <div class="vx-sticker" style="--x:94%;--y:84%;--s:120px;--r:-6deg"><img decoding="async" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="https://res.cloudinary.com/dfscbinjh/image/upload/fl_lossy,q_auto,w_400,c_limit/12_Witch_Hat_Sticker_1.gif" data-full="https://res.cloudinary.com/dfscbinjh/image/upload/fl_lossy,q_auto,w_1600,c_limit/12_Witch_Hat_Sticker_1.gif" data-local="/images/vv gifs/12_Witch Hat_Sticker_1.gif" alt="Witch Hat"></div>
+        <div class="vx-sticker" style="--x:55%;--y:88%;--s:120px;--r:8deg"><img decoding="async" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="https://res.cloudinary.com/dfscbinjh/image/upload/fl_lossy,q_auto,w_400,c_limit/13_Holidays_Ornament_Sticker_1.gif" data-full="https://res.cloudinary.com/dfscbinjh/image/upload/fl_lossy,q_auto,w_1600,c_limit/13_Holidays_Ornament_Sticker_1.gif" data-local="/images/vv gifs/13_Holidays_Ornament_Sticker_1.gif" alt="Holidays Ornament"></div>
+        <div class="vx-sticker" style="--x:70%;--y:92%;--s:130px;--r:-2deg"><img decoding="async" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="https://res.cloudinary.com/dfscbinjh/image/upload/fl_lossy,q_auto,w_400,c_limit/14_Holidays_Stamp_Sticker_1.gif" data-full="https://res.cloudinary.com/dfscbinjh/image/upload/fl_lossy,q_auto,w_1600,c_limit/14_Holidays_Stamp_Sticker_1.gif" data-local="/images/vv gifs/14_Holidays_Stamp_Sticker_1.gif" alt="Holidays Stamp"></div>
+    </div>
+  </div></section>
+
+  <!-- video: the feed edits, then the ones made for stories -->
+  <section class="vx-ch" id="production"><div class="vx-wrap">
+    <header class="vx-head">
+      <p class="vx-kick">Creative output growth</p>
+        <h2 class="vx-fig"><span class="tick" data-to="132" data-pre="+" data-suf="%">+132%</span></h2>
+      <p class="vx-body">Demand for creative more than doubled, and we met it with the same team through sharper creative direction and project management. I started as the only designer on a five-person team; today I lead our video editor and still stay hands-on. Every video here is my own edit or animation, made in Premiere and After Effects.</p>
+    </header>
+    <div class="vx-vids">
+        <div class="vv-vid-thumb vv-yt-thumb vx-vid" data-ytid="-HkjWaT0KR8"><div class="vv-vid-play">&#9654;</div></div>
+        <div class="vv-vid-thumb vv-yt-thumb vx-vid" data-ytid="qfwayeGHa3k" data-poster="/images/vv%20thumbs/icy%20strait%20point.jpg"><div class="vv-vid-play">&#9654;</div></div>
+        <div class="vv-vid-thumb vv-yt-thumb vx-vid" data-ytid="ATa2ONSJfRo"><div class="vv-vid-play">&#9654;</div></div>
+        <div class="vv-vid-thumb vv-yt-thumb vx-vid" data-ytid="GPjpY4nBYu8"><div class="vv-vid-play">&#9654;</div></div>
+        <div class="vv-vid-thumb vv-yt-thumb vx-vid" data-ytid="mOAqvb7wv4E"><div class="vv-vid-play">&#9654;</div></div>
+        <div class="vv-vid-thumb vv-yt-thumb vx-vid" data-ytid="T73tyNAR-cE"><div class="vv-vid-play">&#9654;</div></div>
+    </div>
+    <div class="vx-storyvids">
+      <h3 class="vx-subfig">Made for Stories</h3>
+      <blockquote class="vx-quote"><p>We design and animate video specifically for stories rather than cropping the feed version, because in a format people tap through, every second counts.</p></blockquote>
+      <div class="vx-vids">
+        <div class="vv-vid-thumb vv-yt-thumb vx-vid" data-ytid="tCeoW0Jefy4"><div class="vv-vid-play">&#9654;</div></div>
+        <div class="vv-vid-thumb vv-yt-thumb vx-vid" data-ytid="DRX8_byN_1o"><div class="vv-vid-play">&#9654;</div></div>
+        <div class="vv-vid-thumb vv-yt-thumb vx-vid" data-ytid="fIoSPqAuhsc"><div class="vv-vid-play">&#9654;</div></div>
+        <div class="vv-vid-thumb vv-yt-thumb vx-vid" data-ytid="j918lJBhYdM"><div class="vv-vid-play">&#9654;</div></div>
+        <div class="vv-vid-thumb vv-yt-thumb vx-vid" data-ytid="MBsuwwAxZ3s"><div class="vv-vid-play">&#9654;</div></div>
+        <div class="vv-vid-thumb vv-yt-thumb vx-vid" data-ytid="UcYAfaJeuVs"><div class="vv-vid-play">&#9654;</div></div>
       </div>
     </div>
   </div>
-</section>
+  </section>
 
-<!-- Hidden for now: remove the word "hidden" below to bring the intro back -->
-<div class="vv-page vv-intro" hidden>
-  <!-- OVERVIEW -->
-  <div class="vv-section" style="display:grid;grid-template-columns:1fr 1fr;gap:48px;padding:56px;border-bottom:1px solid var(--gray-200)">
-    <div>
-      <p class="feature-label">The Work</p>
-      <h2 class="feature-heading">Social content<br>at scale.</h2>
-    </div>
-    <div>
-      <p style="font-size:15px;font-weight:300;color:var(--gray-600);line-height:1.8;">As Creative Manager, I lead the team producing Virgin Voyages&rsquo; social content across every major platform, from launch campaigns to everyday posts.</p>
-    </div>
-  </div>
-</div>
-
-<!-- STATS — each one jumps to the work behind it -->
-<div class="stats">
-  <a class="stat reveal" href="#audience">
-    <div class="stat-n" data-count="2" data-suffix="M+">0M+</div>
-    <div class="stat-l">Total audience</div>
-  </a>
-  <a class="stat reveal" href="#engagement">
-    <div class="stat-n" data-count="40" data-suffix="%">0%</div>
-    <div class="stat-l">Year-over-year engagement growth</div>
-  </a>
-  <a class="stat reveal" href="#production">
-    <div class="stat-n" data-count="132" data-suffix="%">0%</div>
-    <div class="stat-l">Creative output growth</div>
-  </a>
-  <a class="stat reveal" href="#workflow">
-    <div class="stat-n" data-count="20" data-suffix="%">0%</div>
-    <div class="stat-l">Faster turnaround</div>
-  </a>
-</div>
-
-<div class="vv-page">
-
-  <!-- 01 AUDIENCE -->
-  <div class="vv-section" id="audience" style="padding:56px;border-bottom:1px solid var(--gray-200)">
-    <div class="metric">
-      <div>
-        <p class="metric-index">Audience</p>
-        <p class="metric-n">350K <svg class="metric-arrow" viewBox="0 0 64 24" aria-hidden="true"><path d="M2 12h58M50 3l10 9-10 9" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr-only"> to </span> <span class="tick" data-from="350000" data-to="2000000" data-fmt="aud">2M+</span></p>
-        <p class="metric-l">Audience growth</p>
-      </div>
-      <p class="metric-body">Four ship launches: three as a designer, one as Creative Manager. By Brilliant Lady we&rsquo;d stopped telling people about a launch and started bringing them along for it, from the first countdown to maiden-voyage moments in New York City. Between launches, the posts below kept that growth going: I jumped on trends, tested new formats and styles, and pushed to lead the cruise industry on social, not follow it.</p>
-    </div>
-    <div class="vv-carousel" id="vv-carousel">
-      <button class="vv-carousel-btn vv-carousel-prev" id="vv-prev" aria-label="Previous">&#8592;</button>
-      <button class="vv-carousel-btn vv-carousel-next" id="vv-next" aria-label="Next">&#8594;</button>
-
-      <div class="vv-carousel-track" id="vv-carousel-track">
-        <div class="vv-carousel-item" data-index="0"><img loading="lazy" decoding="async" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="https://res.cloudinary.com/dfscbinjh/image/upload/f_auto,q_auto,w_800,c_limit/01_sea_ibiza" data-full="https://res.cloudinary.com/dfscbinjh/image/upload/f_auto,q_auto,w_1600,c_limit/01_sea_ibiza" data-local="/images/vv infeed/01_sea ibiza.png" alt="Sea Ibiza"></div>
-        <div class="vv-carousel-item" data-index="1"><img loading="lazy" decoding="async" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="https://res.cloudinary.com/dfscbinjh/image/upload/f_auto,q_auto,w_800,c_limit/02_bar_tab" data-full="https://res.cloudinary.com/dfscbinjh/image/upload/f_auto,q_auto,w_1600,c_limit/02_bar_tab" data-local="/images/vv infeed/02_bar tab.png" alt="Bar Tab"></div>
-        <div class="vv-carousel-item" data-index="2"><img loading="lazy" decoding="async" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="https://res.cloudinary.com/dfscbinjh/image/upload/f_auto,q_auto,w_800,c_limit/03_wlf_oceans" data-full="https://res.cloudinary.com/dfscbinjh/image/upload/f_auto,q_auto,w_1600,c_limit/03_wlf_oceans" data-local="/images/vv infeed/03_wlf oceans.png" alt="With Love for Our Oceans"></div>
-        <div class="vv-carousel-item" data-index="3"><img loading="lazy" decoding="async" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="https://res.cloudinary.com/dfscbinjh/image/upload/f_auto,q_auto,w_800,c_limit/04_aruba" data-full="https://res.cloudinary.com/dfscbinjh/image/upload/f_auto,q_auto,w_1600,c_limit/04_aruba" data-local="/images/vv infeed/04_aruba.png" alt="Aruba"></div>
-        <div class="vv-carousel-item" data-index="4"><img loading="lazy" decoding="async" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="https://res.cloudinary.com/dfscbinjh/image/upload/f_auto,q_auto,w_800,c_limit/Vision_Board_01_Cover" data-full="https://res.cloudinary.com/dfscbinjh/image/upload/f_auto,q_auto,w_1600,c_limit/Vision_Board_01_Cover" data-local="/images/vv infeed/Vision Board_01_Cover.png" alt="Vision Board Cover"></div>
-        <div class="vv-carousel-item" data-index="5"><img loading="lazy" decoding="async" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="https://res.cloudinary.com/dfscbinjh/image/upload/f_auto,q_auto,w_800,c_limit/Vision_Board_03_Med" data-full="https://res.cloudinary.com/dfscbinjh/image/upload/f_auto,q_auto,w_1600,c_limit/Vision_Board_03_Med" data-local="/images/vv infeed/Vision Board_03_Med.png" alt="Vision Board Med"></div>
-        <div class="vv-carousel-item" data-index="6"><img loading="lazy" decoding="async" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="https://res.cloudinary.com/dfscbinjh/image/upload/f_auto,q_auto,w_800,c_limit/06_solo_cruise" data-full="https://res.cloudinary.com/dfscbinjh/image/upload/f_auto,q_auto,w_1600,c_limit/06_solo_cruise" data-local="/images/vv infeed/06_solo cruise.png" alt="Solo Cruise"></div>
-        <div class="vv-carousel-item" data-index="7"><img loading="lazy" decoding="async" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="https://res.cloudinary.com/dfscbinjh/image/upload/f_auto,q_auto,w_800,c_limit/07_set_it_to_silent" data-full="https://res.cloudinary.com/dfscbinjh/image/upload/f_auto,q_auto,w_1600,c_limit/07_set_it_to_silent" data-local="/images/vv infeed/07_set it to silent.png" alt="Set It to Silent"></div>
-        <div class="vv-carousel-item" data-index="8"><img loading="lazy" decoding="async" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="https://res.cloudinary.com/dfscbinjh/image/upload/f_auto,q_auto,w_800,c_limit/08_bl_tour" data-full="https://res.cloudinary.com/dfscbinjh/image/upload/f_auto,q_auto,w_1600,c_limit/08_bl_tour" data-local="/images/vv infeed/08_bl tour.png" alt="BL Tour"></div>
-        <div class="vv-carousel-item" data-index="9"><img loading="lazy" decoding="async" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="https://res.cloudinary.com/dfscbinjh/image/upload/f_auto,q_auto,w_800,c_limit/10_laptop_monday" data-full="https://res.cloudinary.com/dfscbinjh/image/upload/f_auto,q_auto,w_1600,c_limit/10_laptop_monday" data-local="/images/vv infeed/10_laptop monday.png" alt="Laptop Monday"></div>
-        <div class="vv-carousel-item" data-index="10"><img loading="lazy" decoding="async" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="https://res.cloudinary.com/dfscbinjh/image/upload/f_auto,q_auto,w_800,c_limit/11_vacation" data-full="https://res.cloudinary.com/dfscbinjh/image/upload/f_auto,q_auto,w_1600,c_limit/11_vacation" data-local="/images/vv infeed/11_vacation.png" alt="Vacation"></div>
-        <div class="vv-carousel-item" data-index="11"><img loading="lazy" decoding="async" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="https://res.cloudinary.com/dfscbinjh/image/upload/fl_lossy,q_auto,w_800,c_limit/12_mermaids_intro.gif" data-full="https://res.cloudinary.com/dfscbinjh/image/upload/fl_lossy,q_auto,w_1600,c_limit/12_mermaids_intro.gif" data-local="/images/vv infeed/12_mermaids intro.gif" alt="Mermaids Intro"></div>
-        <div class="vv-carousel-item" data-index="12"><img loading="lazy" decoding="async" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="https://res.cloudinary.com/dfscbinjh/image/upload/fl_lossy,q_auto,w_800,c_limit/13_mermaids_sl.gif" data-full="https://res.cloudinary.com/dfscbinjh/image/upload/fl_lossy,q_auto,w_1600,c_limit/13_mermaids_sl.gif" data-local="/images/vv infeed/13_mermaids sl.gif" alt="Mermaids"></div>
-        <div class="vv-carousel-item" data-index="13"><img loading="lazy" decoding="async" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="https://res.cloudinary.com/dfscbinjh/image/upload/f_auto,q_auto,w_800,c_limit/14_sea_days_intro" data-full="https://res.cloudinary.com/dfscbinjh/image/upload/f_auto,q_auto,w_1600,c_limit/14_sea_days_intro" data-local="/images/vv infeed/14_sea days intro.png" alt="Sea Days Intro"></div>
-        <div class="vv-carousel-item" data-index="14"><img loading="lazy" decoding="async" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="https://res.cloudinary.com/dfscbinjh/image/upload/fl_lossy,q_auto,w_800,c_limit/15_sea_days_1.gif" data-full="https://res.cloudinary.com/dfscbinjh/image/upload/fl_lossy,q_auto,w_1600,c_limit/15_sea_days_1.gif" data-local="/images/vv infeed/15_sea days 1.gif" alt="Sea Days 1"></div>
-        <div class="vv-carousel-item" data-index="15"><img loading="lazy" decoding="async" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="https://res.cloudinary.com/dfscbinjh/image/upload/fl_lossy,q_auto,w_800,c_limit/16_sea_days_2.gif" data-full="https://res.cloudinary.com/dfscbinjh/image/upload/fl_lossy,q_auto,w_1600,c_limit/16_sea_days_2.gif" data-local="/images/vv infeed/16_sea days 2.gif" alt="Sea Days 2"></div>
-      </div>
-
-      <div class="vv-carousel-dots" id="vv-dots"></div>
-    </div>
-  </div>
-
-  <!-- 02 ENGAGEMENT -->
-  <div class="vv-section" id="engagement" style="padding:56px;border-bottom:1px solid var(--gray-200)">
-    <div class="metric">
-      <div>
-        <p class="metric-index">Engagement</p>
-        <p class="metric-n"><span class="tick" data-to="40" data-pre="+" data-suf="%">+40%</span></p>
-        <p class="metric-l">Year-over-year engagement growth</p>
-      </div>
-      <p class="metric-body">Reach only matters if people respond. So I designed every story below to be interacted with: quizzes, launch countdowns, Sailor Reviews and creative series using all the new features.</p>
-    </div>
-    <div class="vv-carousel" id="vv-stories-carousel">
-      <button class="vv-carousel-btn vv-carousel-prev" id="vv-stories-prev" aria-label="Previous">&#8592;</button>
-      <button class="vv-carousel-btn vv-carousel-next" id="vv-stories-next" aria-label="Next">&#8594;</button>
-      <div class="vv-carousel-track vv-stories-track" id="vv-stories-track">
-        <div class="vv-story-item"><img loading="lazy" decoding="async" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="https://res.cloudinary.com/dfscbinjh/image/upload/f_auto,q_auto,w_600,c_limit/01_Miami_305" data-full="https://res.cloudinary.com/dfscbinjh/image/upload/f_auto,q_auto,w_1600,c_limit/01_Miami_305" data-local="/images/vv stories/01_Miami 305.png" alt="Miami 305"></div>
-        <div class="vv-story-item"><img loading="lazy" decoding="async" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="https://res.cloudinary.com/dfscbinjh/image/upload/f_auto,q_auto,w_600,c_limit/02_Miami_305_Outro" data-full="https://res.cloudinary.com/dfscbinjh/image/upload/f_auto,q_auto,w_1600,c_limit/02_Miami_305_Outro" data-local="/images/vv stories/02_Miami 305 Outro.png" alt="Miami 305 Outro"></div>
-        <div class="vv-story-item"><img loading="lazy" decoding="async" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="https://res.cloudinary.com/dfscbinjh/image/upload/f_auto,q_auto,w_600,c_limit/03_WLF_intro" data-full="https://res.cloudinary.com/dfscbinjh/image/upload/f_auto,q_auto,w_1600,c_limit/03_WLF_intro" data-local="/images/vv stories/03_WLF intro.png" alt="WLF Intro"></div>
-        <div class="vv-story-item"><img loading="lazy" decoding="async" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="https://res.cloudinary.com/dfscbinjh/image/upload/f_auto,q_auto,w_600,c_limit/04_WLF_outro" data-full="https://res.cloudinary.com/dfscbinjh/image/upload/f_auto,q_auto,w_1600,c_limit/04_WLF_outro" data-local="/images/vv stories/04_WLF outro.png" alt="WLF Outro"></div>
-        <div class="vv-story-item"><img loading="lazy" decoding="async" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="https://res.cloudinary.com/dfscbinjh/image/upload/fl_lossy,q_auto,w_600,c_limit/Sailing_Club_Extension_Animated_4.gif" data-full="https://res.cloudinary.com/dfscbinjh/image/upload/fl_lossy,q_auto,w_1600,c_limit/Sailing_Club_Extension_Animated_4.gif" data-local="/images/vv stories/Sailing Club Extension_Animated_4.gif" alt="Sailing Club Extension"></div>
-        <div class="vv-story-item"><img loading="lazy" decoding="async" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="https://res.cloudinary.com/dfscbinjh/image/upload/f_auto,q_auto,w_600,c_limit/05_seven_seas_intro" data-full="https://res.cloudinary.com/dfscbinjh/image/upload/f_auto,q_auto,w_1600,c_limit/05_seven_seas_intro" data-local="/images/vv stories/05_seven seas intro.png" alt="Seven Seas Intro"></div>
-        <div class="vv-story-item"><img loading="lazy" decoding="async" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="https://res.cloudinary.com/dfscbinjh/image/upload/f_auto,q_auto,w_600,c_limit/08_seven_seas_outro" data-full="https://res.cloudinary.com/dfscbinjh/image/upload/f_auto,q_auto,w_1600,c_limit/08_seven_seas_outro" data-local="/images/vv stories/08_seven seas outro.png" alt="Seven Seas Outro"></div>
-        <div class="vv-story-item"><img loading="lazy" decoding="async" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="https://res.cloudinary.com/dfscbinjh/image/upload/f_auto,q_auto,w_600,c_limit/09_athens_to_portsmouth" data-full="https://res.cloudinary.com/dfscbinjh/image/upload/f_auto,q_auto,w_1600,c_limit/09_athens_to_portsmouth" data-local="/images/vv stories/09_athens to portsmouth.png" alt="Athens to Portsmouth"></div>
-        <div class="vv-story-item"><img loading="lazy" decoding="async" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="https://res.cloudinary.com/dfscbinjh/image/upload/fl_lossy,q_auto,w_600,c_limit/10_AUS_animation.gif" data-full="https://res.cloudinary.com/dfscbinjh/image/upload/fl_lossy,q_auto,w_1600,c_limit/10_AUS_animation.gif" data-local="/images/vv stories/10_AUS animation.gif" alt="AUS Animation"></div>
-        <div class="vv-story-item"><img loading="lazy" decoding="async" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="https://res.cloudinary.com/dfscbinjh/image/upload/f_auto,q_auto,w_600,c_limit/11_word_on_the_sea" data-full="https://res.cloudinary.com/dfscbinjh/image/upload/f_auto,q_auto,w_1600,c_limit/11_word_on_the_sea" data-local="/images/vv stories/11_word on the sea.png" alt="Word on the Sea"></div>
-        <div class="vv-story-item"><img loading="lazy" decoding="async" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="https://res.cloudinary.com/dfscbinjh/image/upload/f_auto,q_auto,w_600,c_limit/12_BL_countdown" data-full="https://res.cloudinary.com/dfscbinjh/image/upload/f_auto,q_auto,w_1600,c_limit/12_BL_countdown" data-local="/images/vv stories/12_BL countdown.png" alt="BL Countdown"></div>
-        <div class="vv-story-item"><img loading="lazy" decoding="async" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="https://res.cloudinary.com/dfscbinjh/image/upload/f_auto,q_auto,w_600,c_limit/13_eat_and_drink" data-full="https://res.cloudinary.com/dfscbinjh/image/upload/f_auto,q_auto,w_1600,c_limit/13_eat_and_drink" data-local="/images/vv stories/13_eat and drink.png" alt="Eat and Drink"></div>
-        <div class="vv-story-item"><img loading="lazy" decoding="async" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="https://res.cloudinary.com/dfscbinjh/image/upload/fl_lossy,q_auto,w_600,c_limit/14_Sailor_Reviews_COVER_3.gif" data-full="https://res.cloudinary.com/dfscbinjh/image/upload/fl_lossy,q_auto,w_1600,c_limit/14_Sailor_Reviews_COVER_3.gif" data-local="/images/vv stories/14_Sailor Reviews_COVER_3.gif" alt="Sailor Reviews Cover"></div>
-        <div class="vv-story-item"><img loading="lazy" decoding="async" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="https://res.cloudinary.com/dfscbinjh/image/upload/fl_lossy,q_auto,w_600,c_limit/15_Sailor_Reviews_4.gif" data-full="https://res.cloudinary.com/dfscbinjh/image/upload/fl_lossy,q_auto,w_1600,c_limit/15_Sailor_Reviews_4.gif" data-local="/images/vv stories/15_Sailor Reviews_4.gif" alt="Sailor Reviews 4"></div>
-        <div class="vv-story-item"><img loading="lazy" decoding="async" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="https://res.cloudinary.com/dfscbinjh/image/upload/fl_lossy,q_auto,w_600,c_limit/16_Sailor_Reviews_2.gif" data-full="https://res.cloudinary.com/dfscbinjh/image/upload/fl_lossy,q_auto,w_1600,c_limit/16_Sailor_Reviews_2.gif" data-local="/images/vv stories/16_Sailor Reviews_2.gif" alt="Sailor Reviews 2"></div>
-        <div class="vv-story-item"><img loading="lazy" decoding="async" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="https://res.cloudinary.com/dfscbinjh/image/upload/f_auto,q_auto,w_600,c_limit/17_Pi_or_Lie_Intro" data-full="https://res.cloudinary.com/dfscbinjh/image/upload/f_auto,q_auto,w_1600,c_limit/17_Pi_or_Lie_Intro" data-local="/images/vv stories/17_Pi or Lie Intro.png" alt="Pi or Lie Intro"></div>
-        <div class="vv-story-item"><img loading="lazy" decoding="async" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="https://res.cloudinary.com/dfscbinjh/image/upload/f_auto,q_auto,w_600,c_limit/18_Pi_or_Lie_Question" data-full="https://res.cloudinary.com/dfscbinjh/image/upload/f_auto,q_auto,w_1600,c_limit/18_Pi_or_Lie_Question" data-local="/images/vv stories/18_Pi or Lie Question.png" alt="Pi or Lie Question"></div>
-        <div class="vv-story-item"><img loading="lazy" decoding="async" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="https://res.cloudinary.com/dfscbinjh/image/upload/f_auto,q_auto,w_600,c_limit/19_Pi_or_Lie_Answer" data-full="https://res.cloudinary.com/dfscbinjh/image/upload/f_auto,q_auto,w_1600,c_limit/19_Pi_or_Lie_Answer" data-local="/images/vv stories/19_Pi or Lie Answer.png" alt="Pi or Lie Answer"></div>
-        <div class="vv-story-item"><img loading="lazy" decoding="async" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="https://res.cloudinary.com/dfscbinjh/image/upload/f_auto,q_auto,w_600,c_limit/20_BL_LA_Playlist" data-full="https://res.cloudinary.com/dfscbinjh/image/upload/f_auto,q_auto,w_1600,c_limit/20_BL_LA_Playlist" data-local="/images/vv stories/20_BL LA Playlist.png" alt="BL LA Playlist"></div>
-        <div class="vv-story-item"><img loading="lazy" decoding="async" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="https://res.cloudinary.com/dfscbinjh/image/upload/f_auto,q_auto,w_600,c_limit/21_Marv_Voayges_Intro" data-full="https://res.cloudinary.com/dfscbinjh/image/upload/f_auto,q_auto,w_1600,c_limit/21_Marv_Voayges_Intro" data-local="/images/vv stories/21_Marv Voayges Intro.png" alt="Marv Voyages Intro"></div>
-        <div class="vv-story-item"><img loading="lazy" decoding="async" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="https://res.cloudinary.com/dfscbinjh/image/upload/f_auto,q_auto,w_600,c_limit/22_Marv_Voyages_1" data-full="https://res.cloudinary.com/dfscbinjh/image/upload/f_auto,q_auto,w_1600,c_limit/22_Marv_Voyages_1" data-local="/images/vv stories/22_Marv Voyages 1.png" alt="Marv Voyages 1"></div>
-        <div class="vv-story-item"><img loading="lazy" decoding="async" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="https://res.cloudinary.com/dfscbinjh/image/upload/f_auto,q_auto,w_600,c_limit/23_Marv_Voyages_2" data-full="https://res.cloudinary.com/dfscbinjh/image/upload/f_auto,q_auto,w_1600,c_limit/23_Marv_Voyages_2" data-local="/images/vv stories/23_Marv Voyages 2.png" alt="Marv Voyages 2"></div>
-        <div class="vv-story-item"><img loading="lazy" decoding="async" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="https://res.cloudinary.com/dfscbinjh/image/upload/f_auto,q_auto,w_600,c_limit/24_Marv_Voyages_3" data-full="https://res.cloudinary.com/dfscbinjh/image/upload/f_auto,q_auto,w_1600,c_limit/24_Marv_Voyages_3" data-local="/images/vv stories/24_Marv Voyages 3.png" alt="Marv Voyages 3"></div>
-        <div class="vv-story-item"><img loading="lazy" decoding="async" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="https://res.cloudinary.com/dfscbinjh/image/upload/f_auto,q_auto,w_600,c_limit/25_Marv_Voyages_Outro" data-full="https://res.cloudinary.com/dfscbinjh/image/upload/f_auto,q_auto,w_1600,c_limit/25_Marv_Voyages_Outro" data-local="/images/vv stories/25_Marv Voyages Outro.png" alt="Marv Voyages Outro"></div>
-      </div>
-
-      <div class="vv-carousel-dots" id="vv-stories-dots"></div>
-    </div>
-    <div class="bridge">
-      <div>
-        <h3 class="bridge-t">Stickers people actually use</h3>
-        <p class="bridge-stat"><span class="tick" data-to="94.6" data-dec="1" data-suf="M+">94.6M+</span></p>
-        <p class="bridge-stat-l">Views on GIPHY</p>
-      </div>
-      <div><p class="bridge-p">I&rsquo;ve designed and animated more than 150 GIF stickers for launches, events and holidays. They run in our own stories and live on GIPHY, where anyone can add Virgin Voyages to their posts.</p></div>
-    </div>
-    <div class="vv-carousel" id="vv-gifs-carousel">
-      <button class="vv-carousel-btn vv-carousel-prev" id="vv-gifs-prev" aria-label="Previous">&#8592;</button>
-      <button class="vv-carousel-btn vv-carousel-next" id="vv-gifs-next" aria-label="Next">&#8594;</button>
-      <div class="vv-carousel-track vv-gifs-track" id="vv-gifs-track">
-        <div class="vv-gif-item"><img loading="lazy" decoding="async" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="https://res.cloudinary.com/dfscbinjh/image/upload/fl_lossy,q_auto,w_400,c_limit/01_BL_NYC_NYC_LOCK_UP_Sticker_1.gif" data-full="https://res.cloudinary.com/dfscbinjh/image/upload/fl_lossy,q_auto,w_1600,c_limit/01_BL_NYC_NYC_LOCK_UP_Sticker_1.gif" data-local="/images/vv gifs/01_BL NYC_NYC LOCK UP_Sticker_1.gif" alt="BL NYC Lock Up"></div>
-        <div class="vv-gif-item"><img loading="lazy" decoding="async" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="https://res.cloudinary.com/dfscbinjh/image/upload/fl_lossy,q_auto,w_400,c_limit/02_BL_NYC_BRILLIANT_Sticker_1.gif" data-full="https://res.cloudinary.com/dfscbinjh/image/upload/fl_lossy,q_auto,w_1600,c_limit/02_BL_NYC_BRILLIANT_Sticker_1.gif" data-local="/images/vv gifs/02_BL NYC_BRILLIANT_Sticker_1.gif" alt="Brilliant"></div>
-        <div class="vv-gif-item"><img loading="lazy" decoding="async" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="https://res.cloudinary.com/dfscbinjh/image/upload/fl_lossy,q_auto,w_400,c_limit/03_BL_MIA_Flamingo_Sticker_1.gif" data-full="https://res.cloudinary.com/dfscbinjh/image/upload/fl_lossy,q_auto,w_1600,c_limit/03_BL_MIA_Flamingo_Sticker_1.gif" data-local="/images/vv gifs/03_BL MIA Flamingo_Sticker_1.gif" alt="BL MIA Flamingo"></div>
-        <div class="vv-gif-item"><img loading="lazy" decoding="async" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="https://res.cloudinary.com/dfscbinjh/image/upload/fl_lossy,q_auto,w_400,c_limit/04_BL_MIA_No_Kids_Sticker_1.gif" data-full="https://res.cloudinary.com/dfscbinjh/image/upload/fl_lossy,q_auto,w_1600,c_limit/04_BL_MIA_No_Kids_Sticker_1.gif" data-local="/images/vv gifs/04_BL MIA No Kids_Sticker_1.gif" alt="No Kids"></div>
-        <div class="vv-gif-item"><img loading="lazy" decoding="async" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="https://res.cloudinary.com/dfscbinjh/image/upload/fl_lossy,q_auto,w_400,c_limit/05_AUS_GDay_Sticker_1.gif" data-full="https://res.cloudinary.com/dfscbinjh/image/upload/fl_lossy,q_auto,w_1600,c_limit/05_AUS_GDay_Sticker_1.gif" data-local="/images/vv gifs/05_AUS_GDay_Sticker_1.gif" alt="G'Day"></div>
-        <div class="vv-gif-item"><img loading="lazy" decoding="async" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="https://res.cloudinary.com/dfscbinjh/image/upload/fl_lossy,q_auto,w_400,c_limit/06_AUS_Kangaroo_Sign_Sticker_1.gif" data-full="https://res.cloudinary.com/dfscbinjh/image/upload/fl_lossy,q_auto,w_1600,c_limit/06_AUS_Kangaroo_Sign_Sticker_1.gif" data-local="/images/vv gifs/06_AUS_Kangaroo Sign_Sticker_1.gif" alt="Kangaroo Sign"></div>
-        <div class="vv-gif-item"><img loading="lazy" decoding="async" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="https://res.cloudinary.com/dfscbinjh/image/upload/fl_lossy,q_auto,w_400,c_limit/07_AUS_NWV_Stamp_Sticker_1.gif" data-full="https://res.cloudinary.com/dfscbinjh/image/upload/fl_lossy,q_auto,w_1600,c_limit/07_AUS_NWV_Stamp_Sticker_1.gif" data-local="/images/vv gifs/07_AUS_NWV_Stamp_Sticker_1.gif" alt="NWV Stamp"></div>
-        <div class="vv-gif-item"><img loading="lazy" decoding="async" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="https://res.cloudinary.com/dfscbinjh/image/upload/fl_lossy,q_auto,w_400,c_limit/08_Opa_Ahoy_Sticker_2.gif" data-full="https://res.cloudinary.com/dfscbinjh/image/upload/fl_lossy,q_auto,w_1600,c_limit/08_Opa_Ahoy_Sticker_2.gif" data-local="/images/vv gifs/08_Opa Ahoy Sticker_2.gif" alt="Opa Ahoy"></div>
-        <div class="vv-gif-item"><img loading="lazy" decoding="async" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="https://res.cloudinary.com/dfscbinjh/image/upload/fl_lossy,q_auto,w_400,c_limit/09_RL_Mermaid_1.gif" data-full="https://res.cloudinary.com/dfscbinjh/image/upload/fl_lossy,q_auto,w_1600,c_limit/09_RL_Mermaid_1.gif" data-local="/images/vv gifs/09_RL_Mermaid_1.gif" alt="Mermaid"></div>
-        <div class="vv-gif-item"><img loading="lazy" decoding="async" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="https://res.cloudinary.com/dfscbinjh/image/upload/fl_lossy,q_auto,w_400,c_limit/10_Sea_You_In_Greece_Sticker_2_White.gif" data-full="https://res.cloudinary.com/dfscbinjh/image/upload/fl_lossy,q_auto,w_1600,c_limit/10_Sea_You_In_Greece_Sticker_2_White.gif" data-local="/images/vv gifs/10_Sea You In Greece Sticker_2_White.gif" alt="Sea You In Greece"></div>
-        <div class="vv-gif-item"><img loading="lazy" decoding="async" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="https://res.cloudinary.com/dfscbinjh/image/upload/fl_lossy,q_auto,w_400,c_limit/11_Scarlet_Fright_Night_Sticker_2.gif" data-full="https://res.cloudinary.com/dfscbinjh/image/upload/fl_lossy,q_auto,w_1600,c_limit/11_Scarlet_Fright_Night_Sticker_2.gif" data-local="/images/vv gifs/11_Scarlet Fright Night_Sticker_2.gif" alt="Scarlet Fright Night"></div>
-        <div class="vv-gif-item"><img loading="lazy" decoding="async" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="https://res.cloudinary.com/dfscbinjh/image/upload/fl_lossy,q_auto,w_400,c_limit/12_Witch_Hat_Sticker_1.gif" data-full="https://res.cloudinary.com/dfscbinjh/image/upload/fl_lossy,q_auto,w_1600,c_limit/12_Witch_Hat_Sticker_1.gif" data-local="/images/vv gifs/12_Witch Hat_Sticker_1.gif" alt="Witch Hat"></div>
-        <div class="vv-gif-item"><img loading="lazy" decoding="async" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="https://res.cloudinary.com/dfscbinjh/image/upload/fl_lossy,q_auto,w_400,c_limit/13_Holidays_Ornament_Sticker_1.gif" data-full="https://res.cloudinary.com/dfscbinjh/image/upload/fl_lossy,q_auto,w_1600,c_limit/13_Holidays_Ornament_Sticker_1.gif" data-local="/images/vv gifs/13_Holidays_Ornament_Sticker_1.gif" alt="Holidays Ornament"></div>
-        <div class="vv-gif-item"><img loading="lazy" decoding="async" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="https://res.cloudinary.com/dfscbinjh/image/upload/fl_lossy,q_auto,w_400,c_limit/14_Holidays_Stamp_Sticker_1.gif" data-full="https://res.cloudinary.com/dfscbinjh/image/upload/fl_lossy,q_auto,w_1600,c_limit/14_Holidays_Stamp_Sticker_1.gif" data-local="/images/vv gifs/14_Holidays_Stamp_Sticker_1.gif" alt="Holidays Stamp"></div>
-      </div>
-
-      <div class="vv-carousel-dots" id="vv-gifs-dots"></div>
-    </div>
-  </div>
-
-  <!-- 03 PRODUCTION -->
-  <div class="vv-section" id="production" style="padding:56px;border-bottom:1px solid var(--gray-200)">
-    <div class="metric">
-      <div>
-        <p class="metric-index">Production</p>
-        <p class="metric-n"><span class="tick" data-to="132" data-pre="+" data-suf="%">+132%</span></p>
-        <p class="metric-l">Creative output growth</p>
-      </div>
-      <p class="metric-body">Demand for creative more than doubled, and we met it with the same team. No new hires, just sharper creative direction and project management to get organic and paid social delivered. I started as the only designer on a five-person team, shooting, editing and animating almost everything. Today I lead our video editor and still stay hands-on: every video below is my own edit or animation, made in Premiere and After Effects.</p>
-    </div>
-    <div class="vid-row">
-      <div class="vv-vid-thumb vv-yt-thumb" data-ytid="-HkjWaT0KR8"><div class="vv-vid-play">▶</div></div>
-      <div class="vv-vid-thumb vv-yt-thumb" data-ytid="ATa2ONSJfRo"><div class="vv-vid-play">▶</div></div>
-      <div class="vv-vid-thumb vv-yt-thumb" data-ytid="GPjpY4nBYu8"><div class="vv-vid-play">▶</div></div>
-      <div class="vv-vid-thumb vv-yt-thumb" data-ytid="mOAqvb7wv4E"><div class="vv-vid-play">▶</div></div>
-      <div class="vv-vid-thumb vv-yt-thumb" data-ytid="ZUo4OixYFfw"><div class="vv-vid-play">▶</div></div>
-      <div class="vv-vid-thumb vv-yt-thumb" data-ytid="T73tyNAR-cE"><div class="vv-vid-play">▶</div></div>
-    </div>
-    <div class="bridge">
-      <h3 class="bridge-t">Made for stories</h3>
-      <div><p class="bridge-p">We design and animate video specifically for stories rather than cropping the feed version, because in a format people tap through, every second counts.</p></div>
-    </div>
-    <div class="vid-row">
-      <div class="vv-vid-thumb vv-yt-thumb" data-ytid="tCeoW0Jefy4"><div class="vv-vid-play">▶</div></div>
-      <div class="vv-vid-thumb vv-yt-thumb" data-ytid="DRX8_byN_1o"><div class="vv-vid-play">▶</div></div>
-      <div class="vv-vid-thumb vv-yt-thumb" data-ytid="fIoSPqAuhsc"><div class="vv-vid-play">▶</div></div>
-      <div class="vv-vid-thumb vv-yt-thumb" data-ytid="j918lJBhYdM"><div class="vv-vid-play">▶</div></div>
-      <div class="vv-vid-thumb vv-yt-thumb" data-ytid="MBsuwwAxZ3s"><div class="vv-vid-play">▶</div></div>
-      <div class="vv-vid-thumb vv-yt-thumb" data-ytid="UcYAfaJeuVs"><div class="vv-vid-play">▶</div></div>
-    </div>
-  </div>
-
-  <!-- 04 WORKFLOW -->
-  <div class="vv-section" id="workflow" style="padding:56px;border-bottom:1px solid var(--gray-200)">
-    <div class="metric">
-      <div>
-        <p class="metric-index">Workflow</p>
-        <p class="metric-n"><span class="tick" data-to="20" data-suf="%">20%</span> faster</p>
-        <p class="metric-l">Production turnaround</p>
-      </div>
-      <p class="metric-body">Three tools, two rounds of copying by hand, and every idea re-typed before anyone could make it. I replaced all of it with one Airtable base, built from the team&rsquo;s pain points. Now brainstorms become briefs automatically, approval takes one click, and the whole social team runs on it.</p>
-    </div>
-    <p class="hub-try">Click through a recreation of the Brainstorming Hub, filled with sample content</p>
+  <!-- 05 the tool, to click through -->
+  <section class="vx-ch" id="workflow"><div class="vx-wrap">
+    <header class="vx-head">
+      <p class="vx-kick">Production turnaround</p>
+        <h2 class="vx-fig"><span class="tick" data-to="20" data-suf="%">20%</span> Faster</h2>
+      <p class="vx-body">Three tools, two rounds of copying by hand, and every idea retyped before anyone could make it. I replaced it all with one Airtable base built from the team&rsquo;s pain points: brainstorms become briefs automatically, approval takes one click, and the whole social team runs on it.</p>
+    </header>
+    <p class="vx-note">Click through a recreation of the Brainstorming Hub, filled with sample content</p>
     <div class="hub" id="hub">
       <aside class="hub-side">
         <p class="hub-brand"><span class="hub-logo">&#128161;</span> Brainstorming Hub</p>
@@ -821,7 +1084,7 @@ footer{border-top:1px solid var(--gray-200);padding:40px 48px;display:flex;flex-
           </div>
           <p class="hub-hint">The team brainstorms on sticky notes in a timed session, adding examples and reacting to each other&rsquo;s ideas.</p>
           <div class="hub-board-wrap"><div class="hub-board"><div class="hub-col hub-c0"><div class="hub-col-h">Design<button class="hub-add" type="button">+ Add idea</button></div><div class="hub-note"><p class="hub-note-t">Port day guide carousel</p><p class="hub-note-m">Still &middot; Instagram</p><div class="hub-note-f"><span class="hub-ever" title="Evergreen">&#127794;</span><span class="hub-react">&#127881; 2</span></div></div><div class="hub-note"><p class="hub-note-t">Sea day playlist</p><p class="hub-note-m">Story &middot; Stories</p><div class="hub-note-f"><span class="hub-ever" title="Evergreen">&#127794;</span><span class="hub-react">&#128077; 2</span></div></div></div><div class="hub-col hub-c1"><div class="hub-col-h">Video<button class="hub-add" type="button">+ Add idea</button></div><div class="hub-note"><p class="hub-note-t">Sunset sail-away timelapse</p><p class="hub-note-m">Video &middot; TikTok, Reels</p><div class="hub-note-f"><span class="hub-ever" title="Evergreen">&#127794;</span><span class="hub-react">&#10084;&#65039; 1</span></div></div><div class="hub-note"><p class="hub-note-t">Galley behind the scenes</p><p class="hub-note-m">Video &middot; Stories, TikTok</p><div class="hub-note-f"><span></span><span class="hub-react">&#128077; 2</span></div></div></div><div class="hub-col hub-c2"><div class="hub-col-h">Copy<button class="hub-add" type="button">+ Add idea</button></div><div class="hub-note"><p class="hub-note-t">Poll: beach day or spa day?</p><p class="hub-note-m">Story &middot; Stories</p><div class="hub-note-f"><span></span><span class="hub-react">&#127881; 2</span></div></div><div class="hub-note"><p class="hub-note-t">Sailor review spotlight</p><p class="hub-note-m">Still &middot; Facebook, Instagram</p><div class="hub-note-f"><span class="hub-ever" title="Evergreen">&#127794;</span><span class="hub-react">&#127881; 2</span></div></div></div><div class="hub-col hub-c3"><div class="hub-col-h">Community<button class="hub-add" type="button">+ Add idea</button></div><div class="hub-note"><p class="hub-note-t">Crew picks: favorite sea day spots</p><p class="hub-note-m">Series &middot; Stories</p><div class="hub-note-f"><span></span><span class="hub-react">&#10084;&#65039; 1</span></div></div></div><div class="hub-col hub-c4"><div class="hub-col-h">Paid Social<button class="hub-add" type="button">+ Add idea</button></div><div class="hub-note"><p class="hub-note-t">Cabin tour in 15 seconds</p><p class="hub-note-m">Video &middot; TikTok</p><div class="hub-note-f"><span></span><span class="hub-react">&#128077; 2</span></div></div></div></div></div>
-        </section>
+  </section>
         <section class="hub-view" data-view="ideas">
           <p class="hub-hint">Every sticky note lands here automatically. AI turns each rough idea into a post title and a working brief.</p>
           <div class="hub-table-wrap"><table class="hub-table"><thead><tr><th>Idea</th><th>Type</th><th>Channel</th><th>Status</th><th>Post title (AI)</th><th>Working brief (AI)</th><th>Author</th><th>Evergreen</th></tr></thead><tbody><tr><td>Sunset sail-away timelapse</td><td><span class="hub-tag">Video</span></td><td><span class="hub-tag">TikTok</span><span class="hub-tag">Reels</span></td><td><span class="hub-status hub-s-approved">Approved</span></td><td class="hub-ai">TT, IG | Sail-Away at Golden Hour</td><td class="hub-brief">15s top-deck timelapse at golden hour, set to trending audio.</td><td>Video</td><td>&#10003;</td></tr><tr><td>Port day guide carousel</td><td><span class="hub-tag">Still</span></td><td><span class="hub-tag">Instagram</span></td><td><span class="hub-status hub-s-approved">Approved</span></td><td class="hub-ai">IG | Your Perfect Day in Port</td><td class="hub-brief">Five-frame carousel following one port day from morning to night.</td><td>Design</td><td>&#10003;</td></tr><tr><td>Crew picks: favorite sea day spots</td><td><span class="hub-tag">Series</span></td><td><span class="hub-tag">Stories</span></td><td><span class="hub-status hub-s-proposed">Proposed</span></td><td class="hub-ai">IGS | Crew Picks: Sea Day Hideaways</td><td class="hub-brief">Crew share a favorite hidden spot, one per frame.</td><td>Community</td><td></td></tr><tr><td>Galley behind the scenes</td><td><span class="hub-tag">Video</span></td><td><span class="hub-tag">Stories</span><span class="hub-tag">TikTok</span></td><td><span class="hub-status hub-s-idea">Idea</span></td><td class="hub-ai">IGS, TT | Inside the Galley at Dawn</td><td class="hub-brief">Fast-cut dawn prep in the galley, no voiceover.</td><td>Video</td><td></td></tr><tr><td>Poll: beach day or spa day?</td><td><span class="hub-tag">Story</span></td><td><span class="hub-tag">Stories</span></td><td><span class="hub-status hub-s-approved">Approved</span></td><td class="hub-ai">IGS | Beach Day or Spa Day?</td><td class="hub-brief">Two-option poll, with a destination reveal in the next frame.</td><td>Copy</td><td></td></tr><tr><td>Sailor review spotlight</td><td><span class="hub-tag">Still</span></td><td><span class="hub-tag">Facebook</span><span class="hub-tag">Instagram</span></td><td><span class="hub-status hub-s-proposed">Proposed</span></td><td class="hub-ai">FB, IG | In Our Sailors' Words</td><td class="hub-brief">A real Sailor quote over ship photography, in a branded frame.</td><td>Copy</td><td>&#10003;</td></tr><tr><td>Sea day playlist</td><td><span class="hub-tag">Story</span></td><td><span class="hub-tag">Stories</span></td><td><span class="hub-status hub-s-idea">Idea</span></td><td class="hub-ai">IGS | Your Sea Day Soundtrack</td><td class="hub-brief">Shareable sea day playlist with a link sticker.</td><td>Design</td><td>&#10003;</td></tr><tr><td>Cabin tour in 15 seconds</td><td><span class="hub-tag">Video</span></td><td><span class="hub-tag">TikTok</span></td><td><span class="hub-status hub-s-inreview">In review</span></td><td class="hub-ai">TT | The 15-Second Cabin Tour</td><td class="hub-brief">One-take cabin walkthrough with a callout per feature.</td><td>Paid Social</td><td></td></tr></tbody></table></div>
@@ -837,19 +1100,16 @@ footer{border-top:1px solid var(--gray-200);padding:40px 48px;display:flex;flex-
         </section>
       </div>
     </div>
-  </div>
+  </div></section>
 
-  <!-- 05 GUIDELINES -->
-  <div class="vv-section" id="guidelines" style="padding:56px">
-    <div class="metric">
-      <div>
-        <p class="metric-index">Brand standards</p>
-        <p class="metric-n metric-n-text">One source of truth</p>
-        <p class="metric-l">The Social Design System</p>
-      </div>
-      <p class="metric-body">Social has its own look within the wider Virgin Voyages brand, so it needed its own guidelines: one place that answers how every format and style of creative should look. I designed it first in Figma from our existing work, then, knowing our team would want something more engaging, used Claude to assemble that same content into an interactive digital book. It evolves with the team and gets new hires and contractors on brand quickly.</p>
-    </div>
-    <div class="guide">
+  <!-- 06 the book -->
+  <section class="vx-ch vx-ch--last" id="guidelines"><div class="vx-wrap"><div class="vx-box vx-two vx-two--book">
+    <header class="vx-head">
+      <p class="vx-kick">The Social Design System</p>
+      <h2 class="vx-fig vx-fig--words">One Source of Truth</h2>
+      <p class="vx-body">Social has its own look within the Virgin Voyages brand, so it needed its own guidelines. I designed them in Figma from our existing work, then used Claude to turn that content into an interactive digital book the team would actually want to use. It evolves with us and gets new hires and contractors on brand quickly.</p>
+    </header>
+    <div class="vx-book"><div class="guide">
       <div class="sds" id="sds" role="img" aria-label="Cover of the Virgin Voyages Social Design System: Social Design System, Version 1.0, September 2026, with a fan of toolkit colours, an Instagram story, a Pinterest pin and a YouTube thumbnail">
         <div class="sds-glow" aria-hidden="true"></div>
         <img loading="lazy" decoding="async" class="sds-logo" src="/images/vv-sds/logo-white.webp" alt="" aria-hidden="true">
@@ -864,58 +1124,28 @@ footer{border-top:1px solid var(--gray-200);padding:40px 48px;display:flex;flex-
           <figure class="cs cs2"><img loading="lazy" decoding="async" src="/images/vv-sds/pinterest-pin.webp" alt=""><figcaption>Pinterest</figcaption></figure>
         </div>
       </div>
-    </div>
-  </div>
+    </div></div>
+  </div></div></section>
 
-</div>
+</main>
 
-<!-- ROLE ROW -->
-
-
-<!-- HIGHLIGHTS -->
-
-
-<!-- MEDIA GRID -->
-
-</div>
-
-<!-- PROJECT NAV -->
-<div class="project-nav">
-  <a href="/justforfun/" class="pnav-item prev reveal"><div class="pnav-bg pnav-bg-jff" data-video="https://res.cloudinary.com/dfscbinjh/video/upload/q_auto,w_960,c_limit/v1792858987/mini_animation_header_wztuwn.mp4"></div>
-    <span class="pnav-dir">&#8592; Previous</span>
-    <span class="pnav-title">Just For Fun</span>
-    <span class="pnav-type">Personal Projects</span>
+<!-- previous / next project -->
+<div class="vx-pnav vx-wrap" role="navigation" aria-label="More projects">
+  <a href="../justforfun/" class="vx-pn vx-pn--prev"><div class="pnav-bg pnav-bg-jff" data-video="https://res.cloudinary.com/dfscbinjh/video/upload/q_auto,w_960,c_limit/v1792858987/mini_animation_header_wztuwn.mp4"></div>
+    <span class="vx-pn-dir">&#8592; Previous</span>
+    <span class="vx-pn-title">Just For Fun</span>
+    <span class="vx-pn-type">Personal Projects</span>
   </a>
-  <a href="/universitymotors/" class="pnav-item next reveal"><div class="pnav-bg pnav-bg-um" data-video="https://res.cloudinary.com/dfscbinjh/video/upload/q_auto,w_960,c_limit/v1792859416/University_Motors_GIF_Website_2_redsjt.mp4"></div>
-    <span class="pnav-dir">Next &#8594;</span>
-    <span class="pnav-title">University Motors</span>
-    <span class="pnav-type">YouTube Content Creation</span>
+  <a href="../universitymotors/" class="vx-pn vx-pn--next"><div class="pnav-bg pnav-bg-um" data-video="https://res.cloudinary.com/dfscbinjh/video/upload/q_auto,w_960,c_limit/v1792859416/University_Motors_GIF_Website_2_redsjt.mp4"></div>
+    <span class="vx-pn-dir">Next &#8594;</span>
+    <span class="vx-pn-title">University Motors</span>
+    <span class="vx-pn-type">YouTube Content Creation</span>
   </a>
 </div>
+</div>
+<footer class="pool-foot" id="poolFoot" aria-label="Maxwell Purwin"><canvas></canvas><a href="../about/#contact" class="footer-contact">Let&rsquo;s Talk</a></footer>
 
-<footer>
-  <span class="footer-name">Maxwell Purwin</span>
-  <a href="/about/#contact" class="footer-contact">Let&rsquo;s Talk</a>
-</footer>
 
-<script>
-// ── Load each carousel's images only when it is about to scroll into view ──
-(() => {
-  const load = c => c.querySelectorAll('img[data-src]').forEach(img => {
-    img.addEventListener('load', () => window.dispatchEvent(new Event('resize')), { once: true });
-    if (img.dataset.local) img.addEventListener('error', () => {
-      if (img.dataset.local && !img.src.endsWith(img.dataset.local)) { img.src = img.dataset.local; img.dataset.full = img.dataset.local; }
-    });
-    img.src = img.dataset.src; img.removeAttribute('data-src');
-  });
-  const carousels = document.querySelectorAll('.vv-carousel');
-  if (!('IntersectionObserver' in window)) { carousels.forEach(load); return; }
-  const io = new IntersectionObserver(entries => entries.forEach(e => {
-    if (e.isIntersecting) { load(e.target); io.unobserve(e.target); }
-  }), { rootMargin: '400px 0px' });
-  carousels.forEach(c => io.observe(c));
-})();
-</script>
 <script>
 // Scroll reveal
 const obs=new IntersectionObserver(entries=>{entries.forEach((e,i)=>{if(e.isIntersecting)setTimeout(()=>e.target.classList.add('visible'),i*80)});},{threshold:0.06});
@@ -967,12 +1197,12 @@ document.querySelectorAll('.stat').forEach(el => statObs.observe(el));
       return;
     }
     const img = document.createElement('img');
-    img.src = 'https://i.ytimg.com/vi/' + ytid + '/maxresdefault.jpg';
+    img.src = thumb.dataset.poster || ('https://i.ytimg.com/vi/' + ytid + '/maxresdefault.jpg');   // a chosen still, where one is set, else YouTube's own
     img.alt = '';
     img.loading = 'lazy';
     img.decoding = 'async';
     img.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:10px;display:block;';
-    img.onerror = function() { this.src = 'https://i.ytimg.com/vi/' + ytid + '/hqdefault.jpg'; };
+    img.onerror = function() { this.onerror = null; this.src = 'https://i.ytimg.com/vi/' + ytid + (thumb.dataset.poster ? '/maxresdefault.jpg' : '/hqdefault.jpg'); };
     thumb.insertBefore(img, thumb.firstChild);
   });
 
@@ -1005,7 +1235,7 @@ document.querySelectorAll('.stat').forEach(el => statObs.observe(el));
       frame.src = 'https://www.youtube.com/embed/' + ytid + '?autoplay=1&loop=1&playlist=' + ytid + '&rel=0&playsinline=1';
       frame.allow = 'autoplay; fullscreen; picture-in-picture';
       frame.allowFullscreen = true;
-      frame.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;border:none;border-radius:10px;z-index:2;background:#000;';
+      frame.style.cssText = 'position:absolute;left:-3%;top:-1.5%;width:106%;height:103%;border:none;z-index:2;background:#000;';
       thumb.appendChild(frame);
       thumb.classList.add('playing');
       activeThumb = thumb;
@@ -1017,6 +1247,14 @@ document.querySelectorAll('.stat').forEach(el => statObs.observe(el));
 
 
 
+<div class="vx-lb" id="vxLb" role="dialog" aria-modal="true" aria-label="Post" hidden>
+  <button class="vx-lb-x" type="button" aria-label="Close">&times;</button>
+  <button class="vx-lb-prev" type="button" aria-label="Previous">&#8592;</button>
+  <img alt="">
+  <video class="vx-lb-vid" muted loop playsinline hidden></video>
+  <button class="vx-lb-next" type="button" aria-label="Next">&#8594;</button>
+  <p class="vx-lb-n"></p>
+</div>
 <div class="vv-lightbox" id="vv-lightbox">
   <span class="vv-lightbox-close" id="vv-lightbox-close">&times;</span>
   <img id="vv-lightbox-img" src="" alt="">
@@ -1025,7 +1263,8 @@ document.querySelectorAll('.stat').forEach(el => statObs.observe(el));
 function openLightbox(type, src, local) {
   const lb  = document.getElementById('vv-lightbox');
   const img = document.getElementById('vv-lightbox-img');
-  img.onerror = local ? () => { img.onerror = null; img.src = local; } : null;
+  const bare = () => { img.onerror = null; img.style.visibility = 'hidden'; };
+  img.onerror = local ? () => { img.onerror = bare; img.src = local; } : bare;
   img.src = src;
   lb.classList.add('active');
 }
@@ -1045,365 +1284,244 @@ document.addEventListener('keydown', e => {
 });
 
 // Image carousel items
-document.querySelectorAll('.vv-post-item, .vv-story-item').forEach(item => {
+document.querySelectorAll('.vv-post-item').forEach(item => {
   item.addEventListener('click', () => {
     const im = item.querySelector('img'); openLightbox('image', im.dataset.full || im.dataset.src || im.currentSrc || im.src, im.dataset.local);
   });
 });
 </script>
 <script>
-// ── Reusable focus carousel factory ───────────────────────────────
-function makeCarousel(opts) {
-  const { itemSelector, trackId, prevId, nextId, dotsId, slots, mobileSlots, speed, shadow=true, adaptiveHeight=false } = opts;
+// ── Virgin Voyages: feed grid, stories player, sticker table, video reel ──
+(() => {
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const vio = 'IntersectionObserver' in window ? new IntersectionObserver(es => es.forEach(e => { const v = e.target; if (e.isIntersecting) v.play().catch(() => {}); else v.pause(); }), { rootMargin: '200px' }) : null;
+  const fill = img => {
+    if (!img.dataset.src) return;
+    if (img.tagName === 'VIDEO') {                    // animated posts: a short looping film, played only while on screen
+      const v = img; let tried = false;
+      v.addEventListener('error', function fb() {
+        if (!tried && v.dataset.local) { tried = true; v.src = v.dataset.local; v.dataset.full = v.dataset.local; v.removeAttribute('poster'); v.play().catch(() => {}); }
+        else { v.removeEventListener('error', fb); v.style.visibility = 'hidden'; v.parentElement.classList.add('is-bare'); }
+      });
+      v.src = v.dataset.src; v.removeAttribute('data-src');
+      if (vio) vio.observe(v); else v.play().catch(() => {});
+      return;
+    }
+    // Cloudinary, then the copy on GitHub, then nothing: the tile's own colour shows, not a broken image and its caption
+    const bare = () => { img.style.visibility = 'hidden'; img.parentElement.classList.add('is-bare'); };
+    img.addEventListener('error', () => {
+      if (img.dataset.local && !img.src.endsWith(encodeURI(img.dataset.local)) && !img.src.endsWith(img.dataset.local)) { img.src = img.dataset.local; img.dataset.full = img.dataset.local; img.addEventListener('error', bare, { once: true }); }
+      else bare();
+    }, { once: true });
+    img.src = img.dataset.src; img.removeAttribute('data-src');
+  };
+  // images arrive before their section does, then the rest follow once the page has settled
+  const near = (el, fn, margin = '1400px 0px') => {
+    if (!('IntersectionObserver' in window)) return fn();
+    const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { io.disconnect(); fn(); } }, { rootMargin: margin });
+    io.observe(el);
+  };
+  ['audience', 'engagement', 'giphy'].forEach(id => { const s = document.getElementById(id); if (s) near(s, () => s.querySelectorAll('img[data-src], video[data-src]').forEach(fill)); });
+  addEventListener('load', () => setTimeout(() => document.querySelectorAll('.vx img[data-src], .vx video[data-src]').forEach(fill), 1200), { once: true });
 
-  const items  = Array.from(document.querySelectorAll(itemSelector));
-  const dotsEl = document.getElementById(dotsId);
-  const track  = document.getElementById(trackId);
-  const total  = items.length;
-
-  // Use mobile slots on narrow screens
-  function getSlots() {
-    return (mobileSlots && window.innerWidth <= 768) ? mobileSlots : slots;
+  // reveal
+  const ins = document.querySelectorAll('.vx-head, .vx-toc li, .vx-feed, .vx-table, .vx-vids, .vx-storyvids, #workflow .hub, .vx-book');
+  if (!reduce && 'IntersectionObserver' in window) {
+    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
+    ins.forEach((el, i) => { el.classList.add('vx-in'); if (el.matches('.vx-toc li')) el.style.transitionDelay = (i % 6) * 70 + 'ms'; io.observe(el); });
   }
 
-  // pos is always 0..total (normalized). delta is the signed lerp target.
-  let pos    = 0;   // normalized 0..total
-  let delta  = 0;   // how far we still need to move (signed, in slot units)
-  let moving = false;
-  let lastT  = null;
-  const EASE = 0.10;
-  // Better drag sensitivity: scale by track width so a full-swipe = 1 slot
-  function getDragScale() {
-    const w = track.offsetWidth || 320;
-    return 1.6 / w; // ~60% of track width = 1 slide
-  }
-  let dragging=false, dragStartX=0, dragStartPos=0, dragVel=0, lastDragX=0, didDrag=false;
-
-  function mod(n, m) { return ((n % m) + m) % m; }
-
-  // dots
-  items.forEach((_,i) => {
-    const d = document.createElement('button');
-    d.className = 'vv-carousel-dot';
-    d.setAttribute('aria-label','Go to slide '+(i+1));
-    d.addEventListener('click', () => { stopAutoplay(); moveTo(i); });
-    dotsEl.appendChild(d);
-  });
-
-  function updateDots() {
-    const idx = Math.round(mod(pos, total)) % total;
-    dotsEl.querySelectorAll('.vv-carousel-dot').forEach((d,i) => d.classList.toggle('active', i===idx));
-  }
-
-  function lerp(a,b,t){ return a+(b-a)*t; }
-
-  function slotFor(offset) {
-    const activeSlots = getSlots();
-    const OFFSCREEN = 5.0;
-    if (Math.abs(offset) > OFFSCREEN) return null;
-    const si = Math.max(0, Math.min(activeSlots.length-1, offset + 2));
-    const lo = Math.floor(si), hi = Math.ceil(si);
-    const A = activeSlots[Math.max(0, Math.min(activeSlots.length-1, lo))];
-    const B = activeSlots[Math.max(0, Math.min(activeSlots.length-1, hi))];
-    const t = (lo === hi) ? 0 : si - lo;
-    const xPerSlot = (activeSlots[activeSlots.length-1].x - activeSlots[0].x) / (activeSlots.length - 1);
-    let x = lerp(A.x, B.x, t);
-    const halfLen = (activeSlots.length - 1) / 2;
-    if (offset < -halfLen) x = activeSlots[0].x + (offset + halfLen) * xPerSlot;
-    if (offset >  halfLen) x = activeSlots[activeSlots.length-1].x + (offset - halfLen) * xPerSlot;
-    return {
-      x,
-      w:   lerp(A.w,   B.w,   t),
-      h:   lerp(A.h,   B.h,   t),
-      op:  lerp(A.op,  B.op,  t),
-      z:   offset <= 0 ? Math.round(4 + offset) : Math.round(4 - offset - 1),
-      rot: lerp(A.rot||0, B.rot||0, t),
-      y:   lerp(A.y||0,   B.y||0,   t),
+  // 01 feed and stories: open full screen, then step through the whole set (all pages of it, not just the six showing)
+  {
+    const lb = document.getElementById('vxLb'), im = lb.querySelector('img'), lv = lb.querySelector('.vx-lb-vid'), n = lb.querySelector('.vx-lb-n');
+    let set = [], cur = 0, last = null;
+    const media = b => b.querySelector('img, video');
+    const srcOf = b => { const i = media(b); return i.dataset.full || i.dataset.src || i.currentSrc || i.src; };
+    const show = i => {
+      cur = (i + set.length) % set.length; const b = set[cur], m = media(b), local = m.dataset.local, film = m.tagName === 'VIDEO';
+      im.hidden = film; lv.hidden = !film;
+      if (film) {
+        im.removeAttribute('src');
+        lv.onerror = local ? () => { lv.onerror = null; lv.src = local; lv.play().catch(() => {}); } : null;
+        lv.src = srcOf(b); lv.play().catch(() => {});
+      } else {
+        lv.pause(); lv.removeAttribute('src');
+        im.onerror = local ? () => { im.onerror = null; im.src = local; } : null;
+        im.src = srcOf(b); im.alt = m.alt || '';
+      }
+      n.textContent = (cur + 1) + ' / ' + set.length;
+      [cur + 1, cur - 1].forEach(j => { const nb = set[(j + set.length) % set.length]; if (nb && media(nb).tagName === 'IMG') new Image().src = srcOf(nb); });   // the neighbours load ahead
     };
+    const open = b => { set = [...b.parentElement.querySelectorAll('.vx-post')]; last = b; show(set.indexOf(b)); lb.hidden = false; document.documentElement.style.overflow = 'hidden'; lb.querySelector('.vx-lb-x').focus({ preventScroll: true }); };
+    const close = () => { lb.hidden = true; im.src = ''; lv.pause(); lv.removeAttribute('src'); document.documentElement.style.overflow = ''; if (last) last.focus({ preventScroll: true }); };
+    document.querySelectorAll('.vx-post').forEach(b => b.addEventListener('click', () => open(b)));
+    lb.querySelector('.vx-lb-x').onclick = close;
+    lb.querySelector('.vx-lb-prev').onclick = e => { e.stopPropagation(); show(cur - 1); };
+    lb.querySelector('.vx-lb-next').onclick = e => { e.stopPropagation(); show(cur + 1); };
+    let tx = 0, swiped = false;
+    [im, lv].forEach(el => el.addEventListener('click', e => { e.stopPropagation(); if (swiped) return; const r = el.getBoundingClientRect(); show(cur + (e.clientX < r.left + r.width * 0.3 ? -1 : 1)); }));   // tap the picture: next (its left edge: back)
+    lb.addEventListener('click', e => { if (e.target === lb) close(); });
+    addEventListener('keydown', e => { if (lb.hidden) return; if (e.key === 'Escape') close(); if (e.key === 'ArrowLeft') show(cur - 1); if (e.key === 'ArrowRight') show(cur + 1); });
+    lb.addEventListener('touchstart', e => { tx = e.touches[0].clientX; swiped = false; }, { passive: true });
+    lb.addEventListener('touchend', e => { const dx = e.changedTouches[0].clientX - tx; if (Math.abs(dx) > 40) { swiped = true; show(cur + (dx < 0 ? 1 : -1)); } }, { passive: true });
   }
-
-  function render() {
-    items.forEach((item, i) => {
-      // Compute shortest-path offset from normalized pos
-      let offset = mod(i - pos, total);
-      if (offset > total / 2) offset -= total;
-
-      const slot = slotFor(offset);
-      if (!slot) {
-        item.style.opacity='0'; item.style.pointerEvents='none'; item.style.zIndex='0'; return;
-      }
-
-      let w = slot.w, h = slot.h;
-      if (adaptiveHeight) {
-        const img = item.querySelector('img');
-        if (img && img.naturalWidth && img.naturalHeight) {
-          h = Math.round(w * img.naturalHeight / img.naturalWidth);
-        } else {
-          // Image not yet loaded — wait for it then re-render
-          const imgEl = item.querySelector('img');
-          if (imgEl && !imgEl._adaptiveListening) {
-            imgEl._adaptiveListening = true;
-            imgEl.addEventListener('load', () => render(), { once: true });
-          }
-        }
-      }
-
-      item.style.opacity       = slot.op;
-      item.style.zIndex        = slot.z;
-      item.style.width         = w+'px';
-      item.style.height        = h+'px';
-      item.style.top           = '50%';
-      item.style.left          = '50%';
-      item.style.marginLeft    = (-w/2)+'px';
-      item.style.transform     = `translateX(${slot.x}px) translateY(calc(-50% + ${slot.y||0}px)) rotate(${slot.rot||0}deg)`;
-      item.style.pointerEvents = Math.abs(offset) < 2.4 ? 'auto' : 'none';
-      item.style.cursor        = Math.abs(offset) < 0.4 ? 'zoom-in' : 'pointer';
-
-      if (shadow) {
-        const s = Math.max(0, 1 - Math.abs(offset));
-        item.style.boxShadow = `0 ${lerp(0,32,s).toFixed(1)}px ${lerp(0,80,s).toFixed(1)}px rgba(0,0,0,${lerp(0,0.22,s).toFixed(3)})`;
-      } else {
-        item.style.boxShadow = 'none';
-      }
+  // posts and stories: six at a time, with dots to move between sets
+  [['vxFeed', 'posts'], ['vxStoryGrid', 'stories']].forEach(([g, noun]) => {
+    const grid = document.getElementById(g); if (!grid) return;
+    const items = [...grid.children], per = 6, pages = Math.ceil(items.length / per);
+    const dots = document.createElement('div'); dots.className = 'vx-dots'; dots.setAttribute('role', 'group'); dots.setAttribute('aria-label', 'Choose which ' + noun + ' to show');
+    const btns = Array.from({ length: pages }, (_, p) => {
+      const b = document.createElement('button'); b.type = 'button'; b.className = 'vx-dot';
+      b.setAttribute('aria-label', `Show ${noun} ${p * per + 1} to ${Math.min(items.length, (p + 1) * per)}`);
+      dots.appendChild(b); return b;
     });
-    updateDots();
-  }
-
-  // Autoplay: continuous drift
-  let autoplay = null;
-  function startAutoplay() {
-    if (autoplay) return;
-    let lastAT = null;
-    function ap(ts) {
-      if (!autoplay) return;
-      if (lastAT !== null) {
-        pos = mod(pos + speed * Math.min((ts - lastAT) / 1000, 0.05), total);
-        render();
+    grid.after(dots);
+    let cur = 0, timer = 0, busy = false, inView = false, hover = false;
+    items.forEach((el, k) => { el.style.order = k % per; });   // each new tile lands in the spot of the one it replaces
+    const mark = p => btns.forEach((b, k) => { b.classList.toggle('is-on', k === p); b.setAttribute('aria-pressed', k === p); });
+    const fillIn = el => { const im = el.querySelector('img[data-src]'); if (im) fill(im); };
+    const show = (p, swap) => {
+      if (p === cur && swap) return;
+      if (!swap || reduce) {                                   // straight cut: first load, or reduced motion
+        items.forEach((el, k) => { const on = Math.floor(k / per) === p; el.hidden = !on; el.classList.remove('is-out'); if (on) fillIn(el); });
+        cur = p; mark(p); return;
       }
-      lastAT = ts;
-      autoplay = requestAnimationFrame(ap);
-    }
-    autoplay = requestAnimationFrame(ap);
-  }
-  function stopAutoplay() {
-    if (autoplay) { cancelAnimationFrame(autoplay); autoplay = null; }
-  }
-
-  // Snap animation: lerp pos toward a target over multiple frames
-  let snapRAF = null;
-  function moveTo(idx) {
-    stopAutoplay();
-    if (snapRAF) { cancelAnimationFrame(snapRAF); snapRAF = null; }
-
-    const cur = mod(pos, total);
-    let diff = mod(idx - cur, total);
-    if (diff > total / 2) diff -= total;
-
-    const targetPos = cur + diff;
-    let p = pos;
-
-    function snap() {
-      p = mod(p + (targetPos - p) * EASE, total);
-      pos = mod(pos + (targetPos - pos) * EASE, total);
-      render();
-      if (Math.abs(targetPos - pos) > 0.001 && Math.abs(mod(targetPos,total) - mod(pos,total)) > 0.001) {
-        snapRAF = requestAnimationFrame(snap);
-      } else {
-        pos = mod(targetPos, total);
-        render();
-        snapRAF = null;
+      busy = true; const from = cur; cur = p; mark(p);
+      for (let i = 0; i < per; i++) {                          // one tile at a time: the old one fades out, the new one fades in
+        const o = items[from * per + i], n = items[p * per + i];
+        if (n) fillIn(n);
+        setTimeout(() => {
+          if (o) o.classList.add('is-out');
+          setTimeout(() => {
+            if (o) { o.hidden = true; o.classList.remove('is-out'); }
+            if (n) { n.classList.add('is-out'); n.hidden = false; void n.offsetWidth; n.classList.remove('is-out'); }
+            if (i === per - 1) busy = false;
+          }, 420);
+        }, i * 260);
       }
-    }
-    snapRAF = requestAnimationFrame(snap);
-  }
-
-  function moveBy(dir) {
-    stopAutoplay();
-    if (snapRAF) { cancelAnimationFrame(snapRAF); snapRAF = null; }
-
-    const start = pos;
-    const end   = mod(pos + dir, total);
-    let d = mod(end - start, total);
-    if (d > total / 2) d -= total;
-    const target = start + d;
-
-    function go(ts) {
-      if (lastT === null) lastT = ts;
-      const dt = Math.min((ts - lastT) / 1000, 0.05);
-      lastT = ts;
-      pos = mod(pos + d * EASE, total);
-      d *= (1 - EASE);
-      render();
-      if (Math.abs(d) > 0.0005) {
-        snapRAF = requestAnimationFrame(go);
-      } else {
-        pos = mod(target, total);
-        render();
-        snapRAF = null;
-        lastT = null;
-      }
-    }
-    lastT = null;
-    snapRAF = requestAnimationFrame(go);
-  }
-
-  document.getElementById(prevId).addEventListener('click', ()=>moveBy(-1));
-  document.getElementById(nextId).addEventListener('click', ()=>moveBy(+1));
-
-  items.forEach((item,i) => {
-    item.addEventListener('click', () => {
-      if (didDrag) return;
-      const centerIdx = Math.round(mod(pos, total)) % total;
-      if (i === centerIdx) {
-        openLightbox('image', item.querySelector('img').src);
-      } else {
-        let diff = mod(i - mod(pos, total), total);
-        if (diff > total / 2) diff -= total;
-        moveBy(diff);
-      }
-    });
+    };
+    const tick = () => { clearTimeout(timer); if (reduce || !inView || hover || document.hidden) return; timer = setTimeout(() => { if (!busy) show((cur + 1) % pages, true); tick(); }, 5000); };
+    btns.forEach((b, p) => { b.onclick = () => { if (!busy) show(p, true); tick(); }; });
+    [grid, dots].forEach(el => { el.addEventListener('pointerenter', () => { hover = true; tick(); }); el.addEventListener('pointerleave', () => { hover = false; tick(); });
+      el.addEventListener('focusin', () => { hover = true; tick(); }); el.addEventListener('focusout', () => { hover = false; tick(); }); });
+    new IntersectionObserver(([e]) => { inView = e.isIntersecting; tick(); }, { threshold: .35 }).observe(grid);
+    document.addEventListener('visibilitychange', tick);
+    show(0);
   });
 
-  // Drag — track touch start X to distinguish horizontal swipe from vertical scroll
-  let touchStartY = 0;
-  let isHorizontalSwipe = null; // null = undecided, true/false once determined
-
-  function onDragStart(x, y) {
-    stopAutoplay();
-    if (snapRAF) { cancelAnimationFrame(snapRAF); snapRAF = null; }
-    dragging=true; didDrag=false;
-    dragStartX=x; lastDragX=x;
-    touchStartY = y !== undefined ? y : 0;
-    isHorizontalSwipe = null;
-    dragStartPos=pos; dragVel=0;
-    track.style.cursor='grabbing';
-    lastT = null;
-  }
-  function onDragMove(x, y) {
-    if (!dragging) return;
-
-    // On touch, decide swipe direction on first meaningful move
-    if (y !== undefined && isHorizontalSwipe === null) {
-      const dx = Math.abs(x - dragStartX);
-      const dy = Math.abs(y - touchStartY);
-      if (dx < 4 && dy < 4) return; // not enough movement yet
-      isHorizontalSwipe = dx >= dy;
-    }
-    // If we've determined it's a vertical scroll, bail out
-    if (isHorizontalSwipe === false) return;
-
-    const DRAG_SCALE = getDragScale();
-    dragVel   = -(x - lastDragX) * DRAG_SCALE;
-    lastDragX = x;
-    if (Math.abs(x - dragStartX) > 4) didDrag = true;
-    pos = mod(dragStartPos - (x - dragStartX) * DRAG_SCALE, total);
-    render();
-  }
-  function onDragEnd() {
-    if (!dragging) return;
-    dragging = false; track.style.cursor = '';
-    isHorizontalSwipe = null;
-    if (!didDrag) return;
-    const DRAG_SCALE = getDragScale();
-    // Fling: give momentum a little boost, then snap to nearest integer
-    const flung = mod(pos + dragVel * 4, total);
-    let diff = mod(flung - pos, total);
-    if (diff > total / 2) diff -= total;
-    moveBy(diff + Math.round(mod(pos + diff, total)) - mod(pos + diff, total));
+  // 02 stories: play one after another while the phone is on screen
+  const phone = document.getElementById('vxPhone');
+  if (phone) {
+    const slides = [...phone.querySelectorAll('.vx-story')], bars = document.getElementById('vxBars'), count = document.getElementById('vxStoryCount');
+    bars.innerHTML = slides.map(() => '<i></i>').join('');
+    const bar = [...bars.children], DUR = 2800, thumbs = [...document.querySelectorAll('.vx-thumb')];
+    thumbs.forEach(b => b.addEventListener('click', () => show(+b.dataset.i)));
+    const peeks = [[phone.querySelector('.vx-peek--prev'), -1], [phone.querySelector('.vx-peek--next'), 1], [phone.querySelector('.vx-peek--prev2'), -2], [phone.querySelector('.vx-peek--next2'), 2]];
+    peeks.forEach(([el, d]) => el.addEventListener('click', () => show(i + d)));
+    let i = 0, t = 0, last = 0, seen = false, held = false, raf = 0;
+    const show = n => {
+      i = (n + slides.length) % slides.length; t = 0;
+      slides.forEach((s, k) => s.classList.toggle('is-on', k === i));
+      bar.forEach((b, k) => b.style.setProperty('--p', k < i ? 1 : 0));
+      count.textContent = `${i + 1} / ${slides.length}`;
+      thumbs.forEach((b, k) => b.classList.toggle('is-on', k === i));
+      [1, 2, 3, -1, -2].forEach(d => { const im = slides[(i + d + slides.length) % slides.length].querySelector('img'); fill(im); });
+      peeks.forEach(([el, d]) => { const im = slides[(i + d + slides.length) % slides.length].querySelector('img'); el.querySelector('img').src = im.getAttribute('src'); });
+    };
+    const tick = now => {
+      const dt = last ? now - last : 0; last = now;
+      if (seen && !held && !reduce && !document.hidden) { t += dt; if (t >= DUR) show(i + 1); }
+      bar[i].style.setProperty('--p', Math.min(1, t / DUR));
+      raf = requestAnimationFrame(tick);
+    };
+    phone.querySelector('.vx-tap--prev').addEventListener('click', () => show(i - 1));
+    phone.querySelector('.vx-tap--next').addEventListener('click', () => show(i + 1));
+    let downAt = 0;
+    phone.addEventListener('pointerdown', () => { held = true; downAt = performance.now(); });
+    addEventListener('pointerup', () => { held = false; });
+    phone.addEventListener('click', e => { if (downAt && performance.now() - downAt > 350) e.stopPropagation(); downAt = 0; }, true);   // a long press only pauses
+    phone.addEventListener('keydown', e => { if (e.key === 'ArrowLeft') show(i - 1); if (e.key === 'ArrowRight') show(i + 1); });
+    if ('IntersectionObserver' in window) new IntersectionObserver(([e]) => { seen = e.isIntersecting; last = 0; }, { threshold: .5 }).observe(phone);
+    else seen = true;
+    show(0); raf = requestAnimationFrame(tick);
   }
 
-  track.addEventListener('mousedown',  e=>{e.preventDefault(); onDragStart(e.clientX);});
-  window.addEventListener('mousemove', e=>{if(dragging) onDragMove(e.clientX);});
-  window.addEventListener('mouseup',   ()=>onDragEnd());
-  track.addEventListener('touchstart', e=>{
-    onDragStart(e.touches[0].clientX, e.touches[0].clientY);
-  },{passive:true});
-  track.addEventListener('touchmove',  e=>{
-    if(dragging) {
-      onDragMove(e.touches[0].clientX, e.touches[0].clientY);
-      // Prevent page scroll only if we've confirmed horizontal swipe
-      if (isHorizontalSwipe === true) e.preventDefault();
-    }
-  },{passive:false});
-  track.addEventListener('touchend',   ()=>onDragEnd());
-  track.addEventListener('touchcancel',()=>onDragEnd());
+  // 03 stickers: pick one up, it comes to the top; on a phone they lay out in loose rows under the copy
+  const table = document.getElementById('vxTable');
+  if (table) {
+    const st = [...table.querySelectorAll('.vx-sticker')];
+    const narrow = matchMedia('(max-width: 960px)');
+    // tidy rows: beside the copy while it lasts, then full-width rows beneath; every row spread evenly across its width
+    const place = () => {
+      const wide = !narrow.matches, head = table.querySelector('.vx-head--table'), n = st.length;
+      table.style.height = '';
+      const W = table.clientWidth, pad = wide ? 16 : 8, tr = table.getBoundingClientRect(), hr = head.getBoundingClientRect();
+      const hx = wide ? hr.right - tr.left + 20 : 0, hy = hr.bottom - tr.top + (wide ? 8 : 20);
+      const fullW = W - pad * 2, sideW = W - pad - hx;
+      const layout = c => {
+        const rows = []; let left = n, y = wide ? pad : hy;
+        while (left > 0) {
+          const beside = wide && y < hy - c * 0.35, w = beside ? sideW : fullW, x0 = beside ? hx : pad;
+          const k = Math.min(left, Math.max(1, Math.floor(w / c)));
+          rows.push({ k, x0, w, y }); left -= k; y += c;
+        }
+        return { c, rows, end: y, cap: Math.max(1, Math.floor(fullW / c)) };
+      };
+      let best;
+      if (wide) {                                   // packed tight: the smallest stickers that still reach the bottom; anything past it is clipped
+        const H = table.clientHeight;
+        for (let c = 110; c <= 260; c += 2) {      // biggest stickers that fit (half a row may run off the bottom and clip), last row as full as the rest
+          const L = layout(c), last = L.rows[L.rows.length - 1], room = (last.x0 === pad ? L.cap : Math.floor(last.w / c)) - last.k;
+          if (L.end > H - pad + c * 0.35) continue;
+          L.score = c - room * 45; if (!best || L.score > best.score) best = L;
+        }
+        if (best.end < H - pad) { const f = (H - pad * 2 - (best.rows[0].y - pad)) / (best.end - best.rows[0].y); best.rows.forEach(r => { r.y = best.rows[0].y + (r.y - best.rows[0].y) * f; }); best.pitch = best.c * f; }
+      } else {                                      // narrow: as many columns as fit, the box grows to hold them
+        const nc = Math.max(2, Math.floor(fullW / 165)); best = layout(fullW / nc - 0.01);
+        table.style.height = Math.round(best.end + pad) + 'px';
+      }
+      const { c, rows } = best, size = c * 0.94, full = best.cap, pitch = best.pitch || c;
+      let k = 0;
+      rows.forEach((r, ri) => {
+        const slots = r.x0 === pad && r === rows[rows.length - 1] ? Math.max(r.k, full) : r.k;   // a short last row keeps the grid's spacing, centred
+        const cw = r.w / slots, off = (slots - r.k) * cw / 2;
+        for (let i = 0; i < r.k; i++, k++) {
+          const s = st[k];
+          s.style.setProperty('--s', size + 'px');
+          s.style.left = r.x0 + off + cw * (i + 0.5) + 'px';
+          s.style.top = r.y + pitch / 2 + (i % 2 ? 1 : -1) * c * 0.04 + 'px';             // a slight bob, so it reads as stickers and not a table
+        }
+      });
+    };
+    let pw = innerWidth; place(); addEventListener('resize', () => { if (innerWidth !== pw) { pw = innerWidth; place(); } });
+    let z = 10;
+    st.forEach(s => {
+      s.addEventListener('pointerdown', e => {
+        e.preventDefault(); s.setPointerCapture(e.pointerId);
+        const tr = table.getBoundingClientRect(), r = s.getBoundingClientRect();
+        const ox = e.clientX - (r.left + r.width / 2), oy = e.clientY - (r.top + r.height / 2);
+        s.style.zIndex = ++z; s.classList.add('is-held');
+        const move = ev => {
+          const x = Math.max(0, Math.min(tr.width, ev.clientX - tr.left - ox)), y = Math.max(0, Math.min(tr.height, ev.clientY - tr.top - oy));
+          s.style.left = x + 'px'; s.style.top = y + 'px';
+        };
+        const up = () => { s.classList.remove('is-held'); s.style.setProperty('--r', ((Math.random() - .5) * 14).toFixed(1) + 'deg'); s.removeEventListener('pointermove', move); s.removeEventListener('pointerup', up); s.removeEventListener('pointercancel', up); };
+        s.addEventListener('pointermove', move); s.addEventListener('pointerup', up); s.addEventListener('pointercancel', up);
+      });
+    });
+  }
 
-  // Re-render on resize so mobile slots kick in
-  window.addEventListener('resize', ()=>render());
-
-  startAutoplay();
-  render();
-  return { moveBy, moveTo, stopAutoplay };
-}
-
-// ── In-feed posts carousel ────────────────────────────────────────
-const postCarousel = makeCarousel({
-  itemSelector: '.vv-carousel-item',
-  trackId: 'vv-carousel-track', prevId: 'vv-prev', nextId: 'vv-next', dotsId: 'vv-dots',
-  speed: 0.18, shadow: true, adaptiveHeight: true,
-  slots: [
-    { x:-310, w:180, h:180, op:1.0, z:2, rot:-6,  y: 30 },
-    { x:-190, w:240, h:240, op:1.0, z:3, rot:-3,  y: 14 },
-    { x:   0, w:360, h:360, op:1.0, z:4, rot: 0,  y:  0 },
-    { x: 190, w:240, h:240, op:1.0, z:3, rot: 3,  y: 14 },
-    { x: 310, w:180, h:180, op:1.0, z:2, rot: 6,  y: 30 },
-  ],
-  mobileSlots: [
-    { x:-115, w: 80, h: 80, op:1.0, z:2, rot:-4,  y: 16 },
-    { x: -68, w:110, h:110, op:1.0, z:3, rot:-2,  y:  8 },
-    { x:   0, w:200, h:200, op:1.0, z:4, rot: 0,  y:  0 },
-    { x:  68, w:110, h:110, op:1.0, z:3, rot: 2,  y:  8 },
-    { x: 115, w: 80, h: 80, op:1.0, z:2, rot: 4,  y: 16 },
-  ],
-});
-
-// ── Stories carousel ──────────────────────────────────────────────
-const storiesCarousel = makeCarousel({
-  itemSelector: '.vv-story-item',
-  trackId: 'vv-stories-track', prevId: 'vv-stories-prev', nextId: 'vv-stories-next', dotsId: 'vv-stories-dots',
-  speed: 0.16, shadow: true,
-  slots: [
-    { x:-220, w:120, h:214, op:1.0, z:2, rot:-6,  y: 30 },
-    { x:-130, w:165, h:293, op:1.0, z:3, rot:-3,  y: 14 },
-    { x:   0, w:240, h:426, op:1.0, z:4, rot: 0,  y:  0 },
-    { x: 130, w:165, h:293, op:1.0, z:3, rot: 3,  y: 14 },
-    { x: 220, w:120, h:214, op:1.0, z:2, rot: 6,  y: 30 },
-  ],
-  mobileSlots: [
-    { x:-100, w: 60, h:107, op:1.0, z:2, rot:-4,  y: 16 },
-    { x: -58, w: 88, h:156, op:1.0, z:3, rot:-2,  y:  8 },
-    { x:   0, w:158, h:280, op:1.0, z:4, rot: 0,  y:  0 },
-    { x:  58, w: 88, h:156, op:1.0, z:3, rot: 2,  y:  8 },
-    { x: 100, w: 60, h:107, op:1.0, z:2, rot: 4,  y: 16 },
-  ],
-});
-
-// ── GIF sticker carousel ──────────────────────────────────────────
-const gifCarousel = makeCarousel({
-  itemSelector: '.vv-gif-item',
-  trackId: 'vv-gifs-track', prevId: 'vv-gifs-prev', nextId: 'vv-gifs-next', dotsId: 'vv-gifs-dots',
-  speed: 0.14, shadow: false,
-  slots: [
-    { x:-440, w:120, h:120, op:1.0, z:2, rot:0, y:0 },
-    { x:-250, w:155, h:155, op:1.0, z:3, rot:0, y:0 },
-    { x:   0, w:200, h:200, op:1.0, z:4, rot:0, y:0 },
-    { x: 250, w:155, h:155, op:1.0, z:3, rot:0, y:0 },
-    { x: 440, w:120, h:120, op:1.0, z:2, rot:0, y:0 },
-  ],
-  mobileSlots: [
-    { x:-210, w: 55, h: 55, op:1.0, z:2, rot:0, y:0 },
-    { x:-115, w: 75, h: 75, op:1.0, z:3, rot:0, y:0 },
-    { x:   0, w:110, h:110, op:1.0, z:4, rot:0, y:0 },
-    { x: 115, w: 75, h: 75, op:1.0, z:3, rot:0, y:0 },
-    { x: 210, w: 55, h: 55, op:1.0, z:2, rot:0, y:0 },
-  ],
-});
-
-document.addEventListener('keydown', e => {
-  if (document.getElementById('vv-lightbox').classList.contains('active')) return;
-  if (e.key==='ArrowLeft')  { postCarousel.moveBy(-1); storiesCarousel.moveBy(-1); gifCarousel.moveBy(-1); }
-  if (e.key==='ArrowRight') { postCarousel.moveBy(+1); storiesCarousel.moveBy(+1); gifCarousel.moveBy(+1); }
-});
+  // 04 reel: arrows step along it
+  const reel = document.getElementById('vxReel');
+  if (reel) {
+    const prev = document.getElementById('vxReelPrev'), next = document.getElementById('vxReelNext');
+    const step = () => Math.max(260, reel.clientWidth * 0.6);
+    prev.addEventListener('click', () => reel.scrollBy({ left: -step(), behavior: reduce ? 'auto' : 'smooth' }));
+    next.addEventListener('click', () => reel.scrollBy({ left: step(), behavior: reduce ? 'auto' : 'smooth' }));
+    const state = () => { prev.disabled = reel.scrollLeft < 4; next.disabled = reel.scrollLeft + reel.clientWidth > reel.scrollWidth - 4; };
+    reel.addEventListener('scroll', state, { passive: true }); addEventListener('resize', state); state();
+  }
+})();
 </script>
 <script>
 // ── Brainstorming Hub recreation: view tabs + working session timer ──
@@ -1476,6 +1594,7 @@ document.querySelectorAll('.hub-send').forEach(btn => btn.addEventListener('clic
   const fallback = () => { if (done) return; done = true; v.remove(); bg.classList.add('use-gif'); };
   v.querySelector('source').addEventListener('error', fallback);
   v.addEventListener('error', fallback);
+  if (v.error || v.networkState === 3) fallback();   // it may have failed before this ran
   const p = v.play(); if (p && p.catch) p.catch(e => { if (e.name !== 'AbortError') fallback(); });
 })();
 </script>
@@ -1494,7 +1613,7 @@ document.querySelectorAll('.hub-send').forEach(btn => btn.addEventListener('clic
   ticks.forEach(el => {
     el.dataset.final = el.textContent;
     el.textContent = fmt(el, +(el.dataset.from || 0));
-    el.closest('.metric-n, .bridge-stat').classList.add('tick-wrap');
+    el.closest('.metric-n, .bridge-stat, .cs-fig, .vx-fig').classList.add('tick-wrap');
   });
   const run = el => {
     const from = +(el.dataset.from || 0), to = +el.dataset.to, dur = 900, start = performance.now();
@@ -1535,6 +1654,18 @@ document.querySelectorAll('.hub-send').forEach(btn => btn.addEventListener('clic
   const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { load(e.target); io.unobserve(e.target); } }), { rootMargin: '400px 0px' });
   bgs.forEach(bg => io.observe(bg));
 })();
+</script>
+
+<script type="importmap">
+{ "imports": { "three": "https://unpkg.com/three@0.170.0/build/three.module.js" } }
+</script>
+<script type="module">
+  import { poolBand } from '../pool_band.js?v=11';
+  poolBand(document.getElementById('poolFoot'), { text: 'MAXWELL PURWIN', textY: 0.4, above: true, size: (w, h) => Math.min(h * 0.2, Math.max(15, w * 0.022)) });
+
+  const nav = document.querySelector('nav'), hero = document.getElementById('bandHero');
+  const onScroll = () => nav.classList.toggle('is-visible', scrollY > hero.clientHeight * 0.75);
+  addEventListener('scroll', onScroll, { passive: true }); onScroll();
 </script>
 </body>
 </html>
