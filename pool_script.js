@@ -324,7 +324,7 @@ if (WATER_DPR) {
 // ---------- pool floats ----------
 const R = (portrait ? THREE.MathUtils.clamp(S * 0.09, 41, 86) : THREE.MathUtils.clamp(S * 0.104, 41, 115)) * (MIX ? 1.15 : FEW ? 1.25 : 1);   // desktop gets bigger floats; phones keep theirs
 const draco = new DRACOLoader().setDecoderPath('https://unpkg.com/three@0.170.0/examples/jsm/libs/draco/gltf/');
-const gltf = await new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).setDRACOLoader(draco).loadAsync('floats.glb?v=16');
+const gltf = await new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).setDRACOLoader(draco).loadAsync('floats.glb?v=17');
 // Trial (?rings=1): plain luxe pool rings in place of the shapes (your head stays): ivory, sand and navy vinyl, some with
 // thin cabana stripes. Drawn here rather than loaded from the model file.
 const RINGS = new URLSearchParams(location.search).get('rings') === '1';
