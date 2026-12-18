@@ -26,7 +26,7 @@ const TOYS = [
   { label: 'Comstock Park Body Shop', type: 'Branding & Video',          href: 'comstockparkbodyshop/', media: 'v1792858344/CPBS_HEADER_GIF_2_dp2tlg',              mesh: 'F_wrench' },
   { label: 'Digital Limelight Media', type: 'Commercial Production',     href: 'dlm/',                  media: 'v1792858727/DLM_HEADER_1_uop8be',                    mesh: 'F_heart' },
   { label: 'Photography',             type: 'Stills & Compositions',     href: 'photography/',          media: 'v1792859251/Photography_Header_GIF_1_1_ykdoae',       mesh: 'F_camera', colors: LUXE ? CAMS[new URLSearchParams(location.search).get('cam') || 'b'] : null },   // luxe: ivory body, navy lens ring, brass button
-  { label: 'Just For Fun',            type: 'Personal Projects',         href: 'justforfun/',           media: 'v1792858987/mini_animation_header_wztuwn',            mesh: 'F_plane', tilt: [-0.13, -0.13], colors: LUXE ? null : PLANE_COLORS },
+  { label: 'Just For Fun',            type: 'Personal Projects',         href: 'justforfun/',           media: 'v1792858987/mini_animation_header_wztuwn',            mesh: 'F_plane', tilt: [-0.13, -0.13], colors: LUXE ? { v_cream: '#1f3350' } : PLANE_COLORS },   // luxe: a navy propeller and nose cap, the plane's one touch of blue
   { label: 'About Max',               type: 'Say hello',                 href: 'about/',                media: 'v1792859785/about_header',                           mesh: 'F_face', noGrid: true },
 ];
 // Trial (?few=1): fewer, bigger floats with more open water: the ship, the camera, the plane and you. The other projects
@@ -324,7 +324,7 @@ if (WATER_DPR) {
 // ---------- pool floats ----------
 const R = (portrait ? THREE.MathUtils.clamp(S * 0.09, 41, 86) : THREE.MathUtils.clamp(S * 0.104, 41, 115)) * (MIX ? 1.15 : FEW ? 1.25 : 1);   // desktop gets bigger floats; phones keep theirs
 const draco = new DRACOLoader().setDecoderPath('https://unpkg.com/three@0.170.0/examples/jsm/libs/draco/gltf/');
-const gltf = await new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).setDRACOLoader(draco).loadAsync('floats.glb?v=12');
+const gltf = await new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).setDRACOLoader(draco).loadAsync('floats.glb?v=16');
 // Trial (?rings=1): plain luxe pool rings in place of the shapes (your head stays): ivory, sand and navy vinyl, some with
 // thin cabana stripes. Drawn here rather than loaded from the model file.
 const RINGS = new URLSearchParams(location.search).get('rings') === '1';
@@ -371,18 +371,20 @@ function ring(k) {
   o.add(valve, cap);
   return o;
 }
+const DEPTH = { F_camera: 1.25, F_plane: 1.8, F_ring: 1.55 };   // these read too flat from above: blown up a little fuller (the face and ship stay as they are)
 function makeFloat(d) {
   const group = new THREE.Group(), inner = new THREE.Group(); group.add(inner);
   const src = d.mesh === 'F_ring' ? ring(d.ring) : RINGS && d.mesh !== 'F_face' ? ring(TOYS.indexOf(d)) : gltf.scene.getObjectByName(d.mesh).clone(true);
   src.position.set(0, 0, 0);
-  src.scale.y *= FLAT;   // the model file is y-up, so this squashes its height
+  src.scale.y *= FLAT * (DEPTH[d.mesh] || 1);   // the model file is y-up, so this sets its height
   const holder = new THREE.Group(); holder.rotation.x = Math.PI / 2;      // model file is y-up; the pool looks straight down
   holder.add(src); inner.add(holder);
   const box = new THREE.Box3().setFromObject(holder), size = new THREE.Vector3(); box.getSize(size);
   const k = (R * (d.mesh === 'F_ring' ? 1.75 : RINGS && d.mesh !== 'F_face' ? 2.1 : 2.5 * (d.size || 1))) / Math.max(size.x, size.y);
   holder.scale.setScalar(k);
   src.traverse(o => { if (o.isMesh) { o.material = vinyl(o.material.clone()); if (d.colors?.[o.material.name]) o.material.color.set(d.colors[o.material.name]); if (LUXE && o.material.name === 'v_silver') { o.material.metalness = 0.2; o.material.roughness = 0.5; o.material.clearcoat = 0.3; }   // luxe metal: brushed and quiet, not bright brass
-    o.material.envMapIntensity = 1; if (o.material.name === 'v_face') { o.material.roughness = 0.5; o.material.clearcoat = 0.35; o.material.clearcoatRoughness = 0.35; o.material.envMapIntensity = 0.6; } } });
+    o.material.envMapIntensity = 1;
+    if (o.material.name === 'v_face') { o.material.roughness = 0.5; o.material.clearcoat = 0.35; o.material.clearcoatRoughness = 0.35; o.material.envMapIntensity = 0.6; } } });
   if (!new URLSearchParams(location.search).has('nofloats')) scene.add(group);
   const w = size.x * k, h = size.y * k;
   return { d, group, inner, shape: { a: w / 2, b: h / 2, hit: Math.max(w, h) * 0.42 }, x: 0, y: 0, vx: 0, vy: 0, a: 0, va: 0, lift: 0, wet: 1, inPool: true, phase: Math.random() * 6.28 };
@@ -478,7 +480,7 @@ function floatAt(cx, cy) {
   }
   return null;
 }
-let held = null, down = null, hover = null, last = null, leaving = null;
+let held = null, down = null, hover = null, last = null, leaving = null, dropOn = null;   // dropOn: the float just let go of, which stays down until the pointer leaves it
 const hint = document.getElementById('hint'), veil = document.getElementById('veil');
 const quiet = () => hint.classList.add('gone'); setTimeout(quiet, 9000);
 
@@ -622,7 +624,8 @@ cvs.addEventListener('pointermove', e => {
     f.x = nx; f.y = ny;
   } else {
     const f = floatAt(e.clientX, e.clientY);
-    hover = f;
+    if (f !== dropOn) dropOn = null;
+    hover = f === dropOn ? null : f;
     cvs.style.cursor = f ? 'grab' : 'default';
     if (f) showPeek(f, e); else hidePeek();
     if (last && !f) {
@@ -639,7 +642,13 @@ cvs.addEventListener('pointerup', e => {
     const f = held.f; held = null; cvs.style.cursor = 'default'; f.touched = performance.now();
     const inNow = sdPool(f.x, f.y) < 0;
     if (inNow && !f.inPool) { disturb(f.x, f.y, f.shape.hit * 1.1, -3); sound('splash', 1); }
-    f.inPool = inNow;
+    else if (inNow) {                                                // let go over the water: it drops straight back in and settles, with a ring and a softer one after
+      const k = 0.5 + 0.5 * Math.max(0, f.lift);
+      disturb(f.x, f.y, f.shape.hit * 0.95, -2.2 * k); plip(0.5 * k);
+      setTimeout(() => disturb(f.x, f.y, f.shape.hit * 1.25, -0.9 * k), 230);
+    }
+    f.inPool = inNow; f.dropped = performance.now(); f.dropLift = Math.max(0, f.lift);
+    hover = null; dropOn = f; hidePeek();
   }
   if (tapped && down.f.d.href) go(down.f);
   else if (tapped) { disturb(down.f.x, down.f.y, down.f.shape.hit, -1.4); plip(0.6); }   // a plain ring just bobs
@@ -742,7 +751,11 @@ function frame() {
     const sp = Math.hypot(f.vx, f.vy);
     if (sp > 0.8 && f.inPool) disturb(f.x + f.vx * 5, f.y + f.vy * 5, f.shape.hit * 0.7, -Math.min(0.9, sp * 0.05));
     const target = held?.f === f ? 1 : hover === f ? 0.5 : 0;
-    f.lift += (target - f.lift) * 0.15;
+    const st = f.dropped && held?.f !== f ? (now - f.dropped) / 620 : 1;
+    if (st < 1) {                                                    // let go: down at once, a dip under the surface, one soft bob back up
+      f.lift = f.dropLift * Math.pow(1 - Math.min(1, st * 2.2), 3);
+      f.sink = Math.sin(st * Math.PI * 2) * Math.exp(-st * 2.6) * (0.5 + 0.5 * f.dropLift);
+    } else { f.sink = 0; f.lift += (target - f.lift) * 0.15; }
   }
   // floats bump as the rotated shapes they are, not as big circles: find the shallowest overlap and push apart at once
   for (let i = 0; i < floats.length; i++) for (let j = i + 1; j < floats.length; j++) {
@@ -800,10 +813,10 @@ function frame() {
       if (mv > 1.5 && f.inPool && sx > -40 && sx < W + 40 && sy > -40 && sy < H + 40) disturb(sx, sy, f.shape.hit * 0.7, -Math.min(0.9, mv * 0.05));   // a wake as it is pushed away (and as it comes back)
       f.spx = sx; f.spy = sy; }
     f.group.rotation.z = f.a + (f.phase > 3.14 ? 1 : -1) * scrollS * 0.6;   // and they turn a little as they drift away
-    f.inner.rotation.x = -0.75 * f.lift + Math.sin(t * 1.1 + f.phase) * 0.12 * f.wet + (f.d.tilt?.[0] || 0);   // tilt: a resting lean toward the light, up and to the left   // turns to show its side when you point at it or pick it up     // rocking on the water, still on the deck
+    f.inner.rotation.x = -0.75 * f.lift + (f.sink || 0) * 0.1 + Math.sin(t * 1.1 + f.phase) * 0.12 * f.wet + (f.d.tilt?.[0] || 0);   // tilt: a resting lean toward the light, up and to the left   // turns to show its side when you point at it or pick it up     // rocking on the water, still on the deck
     f.inner.rotation.y = Math.cos(t * 0.9 + f.phase * 1.3) * 0.12 * f.wet + (f.d.tilt?.[1] || 0);
     const hop = f.hop ? Math.max(0, 1 - (now - f.hop) / 380) : 0;    // a little arc as it clears the edge
-    if (leaving?.f !== f) f.group.scale.setScalar((1 + bob * 0.012 * f.wet) * (1 + f.lift * 0.06) * (1 + Math.sin(hop * Math.PI) * 0.18));
+    if (leaving?.f !== f) f.group.scale.setScalar((1 + bob * 0.012 * f.wet) * (1 + f.lift * 0.06) * (1 - (f.sink || 0) * 0.045) * (1 + Math.sin(hop * Math.PI) * 0.18));
     const s = f.group.scale.x;
     u.uF.value[i].set(f.x, f.y, f.shape.a * s, f.shape.b * s);
     u.uAng.value[i] = f.a; u.uLift.value[i] = Math.max(f.lift, Math.sin(hop * Math.PI));

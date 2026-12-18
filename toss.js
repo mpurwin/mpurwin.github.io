@@ -6,7 +6,7 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
 import { DRACOLoader } from 'three/addons/loaders/DRACOLoader.js';   // the floats file is Draco-compressed
 
-export async function toss(canvas, { mesh = 'F_camera', tilt = [Math.PI / 2, 0, 0], home = () => [0.5, 0.5], size = () => 160, glb = '../floats.glb?v=12', solid = null, onHit = null } = {}) {
+export async function toss(canvas, { mesh = 'F_camera', tilt = [Math.PI / 2, 0, 0], home = () => [0.5, 0.5], size = () => 160, glb = '../floats.glb?v=16', solid = null, onHit = null } = {}) {
   let renderer;
   try { renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true }); }
   catch (e) { canvas.hidden = true; document.querySelector('.credit')?.setAttribute('hidden', ''); return; }   // no 3D: no camera, and no credit for a camera that isn't there
