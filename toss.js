@@ -4,8 +4,9 @@ import * as THREE from 'three';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
+import { DRACOLoader } from 'three/addons/loaders/DRACOLoader.js';   // the floats file is Draco-compressed
 
-export async function toss(canvas, { mesh = 'F_camera', tilt = [Math.PI / 2, 0, 0], home = () => [0.5, 0.5], size = () => 160, glb = '../floats.glb?v=2', solid = null, onHit = null } = {}) {
+export async function toss(canvas, { mesh = 'F_camera', tilt = [Math.PI / 2, 0, 0], home = () => [0.5, 0.5], size = () => 160, glb = '../floats.glb?v=12', solid = null, onHit = null } = {}) {
   let renderer;
   try { renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true }); }
   catch (e) { canvas.hidden = true; document.querySelector('.credit')?.setAttribute('hidden', ''); return; }   // no 3D: no camera, and no credit for a camera that isn't there
@@ -18,7 +19,7 @@ export async function toss(canvas, { mesh = 'F_camera', tilt = [Math.PI / 2, 0, 
   scene.add(new THREE.HemisphereLight('#ffffff', '#c9d6d6', 0.6));
   const cam = new THREE.OrthographicCamera(0, 1, 1, 0, -2000, 2000); cam.position.z = 1000;
 
-  const gltf = await new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).loadAsync(glb);
+  const gltf = await new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).setDRACOLoader(new DRACOLoader().setDecoderPath('https://unpkg.com/three@0.170.0/examples/jsm/libs/draco/gltf/')).loadAsync(glb);
   const group = new THREE.Group(), holder = new THREE.Group(); group.add(holder);
   const src = (mesh ? gltf.scene.getObjectByName(mesh) : gltf.scene).clone(true); src.position.set(0, 0, 0);
   if (!mesh) { const c = new THREE.Vector3(); new THREE.Box3().setFromObject(src).getCenter(c); src.position.sub(c); }   // a whole-file model: centre it

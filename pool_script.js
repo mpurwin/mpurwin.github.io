@@ -1,8 +1,9 @@
 import * as THREE from 'three';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
-import { vinyl, FLAT } from './vinyl.js?v=7';
+import { vinyl, FLAT, LUXE } from './vinyl.js?v=9';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
-import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';   // the floats file is meshopt-compressed (same shapes, ~70% smaller)
+import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
+import { DRACOLoader } from 'three/addons/loaders/DRACOLoader.js';   // the floats file is Draco-compressed (since the luxe set)   // the floats file is meshopt-compressed (same shapes, ~70% smaller)
 import { poolBand } from './pool_band.js?v=9';
 import { isNight } from './clock.js?v=2';
 
@@ -12,15 +13,29 @@ const NAME = 'MAXWELL PURWIN';
 // plane colour trials in upwind's colours (the orange deepened to a burnt orange): ?plane=1 orange wings + sand body (default), 2 bone wings + orange body,
 // 3 ink wings + amber body; 0 the original red + yellow
 const PLANE_COLORS = ({ 0: null, 1: { v_red: '#c4521f', v_yellow: '#f4e2c6' }, 2: { v_red: '#ece7de', v_yellow: '#c4521f' }, 3: { v_red: '#1f1f22', v_yellow: '#f2a33a' } })[new URLSearchParams(location.search).get('plane') ?? '1'];
+// luxe camera trials (?cam=): body, top plate, lens ring, lens glass, button
+const CAMS = {
+  a: { v_black: '#1f3350', v_cream: '#f4efe6', v_silver: '#c2a878', v_navy: '#0f1824', v_red: '#c2a878' },   // rangefinder: navy body, ivory top, brass lens
+  b: { v_black: '#f4efe6', v_cream: '#1f3350', v_silver: '#bdb3a0', v_navy: '#0f1824', v_red: '#1f3350' },   // ivory body, navy top plate, soft champagne lens
+  c: { v_black: '#d8c9ac', v_cream: '#f4efe6', v_silver: '#1f3350', v_navy: '#0f1824', v_red: '#1f3350' },   // sand body, ivory top, navy lens ring
+  x: { v_black: '#ece5d7', v_silver: '#1f3350', v_red: '#b8ab92' },                                          // the current trial, for comparison
+};
 const TOYS = [
   { label: 'Virgin Voyages',          type: 'Social Strategy & Content', href: 'virginvoyages/',        media: 'v1792857967/VV_Header_Website_kiizb4',              mesh: 'F_ship', size: 1.3 },
   { label: 'University Motors',       type: 'Automotive Video',          href: 'universitymotors/',     media: 'v1792859416/University_Motors_GIF_Website_2_redsjt', mesh: 'F_car' },
   { label: 'Comstock Park Body Shop', type: 'Branding & Video',          href: 'comstockparkbodyshop/', media: 'v1792858344/CPBS_HEADER_GIF_2_dp2tlg',              mesh: 'F_wrench' },
   { label: 'Digital Limelight Media', type: 'Commercial Production',     href: 'dlm/',                  media: 'v1792858727/DLM_HEADER_1_uop8be',                    mesh: 'F_heart' },
-  { label: 'Photography',             type: 'Stills & Compositions',     href: 'photography/',          media: 'v1792859251/Photography_Header_GIF_1_1_ykdoae',       mesh: 'F_camera' },
-  { label: 'Just For Fun',            type: 'Personal Projects',         href: 'justforfun/',           media: 'v1792858987/mini_animation_header_wztuwn',            mesh: 'F_plane', tilt: [-0.13, -0.13], colors: PLANE_COLORS },
+  { label: 'Photography',             type: 'Stills & Compositions',     href: 'photography/',          media: 'v1792859251/Photography_Header_GIF_1_1_ykdoae',       mesh: 'F_camera', colors: LUXE ? CAMS[new URLSearchParams(location.search).get('cam') || 'b'] : null },   // luxe: ivory body, navy lens ring, brass button
+  { label: 'Just For Fun',            type: 'Personal Projects',         href: 'justforfun/',           media: 'v1792858987/mini_animation_header_wztuwn',            mesh: 'F_plane', tilt: [-0.13, -0.13], colors: LUXE ? null : PLANE_COLORS },
   { label: 'About Max',               type: 'Say hello',                 href: 'about/',                media: 'v1792859785/about_header',                           mesh: 'F_face', noGrid: true },
 ];
+// Trial (?few=1): fewer, bigger floats with more open water: the ship, the camera, the plane and you. The other projects
+// stay one scroll away in the work list.
+const FEW = new URLSearchParams(location.search).get('few') === '1';
+// The pool (default): the fewer set plus two plain luxe rings that are only there for the pool: you can push them, they open nothing.
+const MIX = new URLSearchParams(location.search).get('mix') !== '0';   // the default since 2026-12-17 (?mix=0 for all seven shapes)
+if (FEW || MIX) TOYS.splice(0, TOYS.length, ...TOYS.filter(d => ['F_ship', 'F_camera', 'F_plane', 'F_face'].includes(d.mesh)));
+if (MIX) TOYS.push({ label: '', mesh: 'F_ring', ring: 0 }, { label: '', mesh: 'F_ring', ring: 1 });
 const CLOUD = 'https://res.cloudinary.com/dfscbinjh/video/upload/';
 
 // ---------- renderer ----------
@@ -118,13 +133,21 @@ function groundTexture() {
   n.fillStyle = '#000';
   // where the name sits, in world units (y up), so the floats can start clear of it
   NAMEBOX = { cx: cx / d, cy: H - cy / d, hw: widest * (fs / (100 * d)) / 2 / d + fs * 0.04 / d, hh: ((lines.length - 1) * fs * 1.05 + fs * 0.8) / 2 / d };
-  lines.forEach((l, i) => n.fillText(l, cx, cy + (i - (lines.length - 1) / 2) * fs * 1.05 + fs * 0.04));
+  const nudge = 'letterSpacing' in n ? fs * 0.02 : 0;   // letter spacing adds space after the last letter: shift by half so the ink is centred
+  const mm = n.measureText(lines[0]), capMid = (mm.actualBoundingBoxAscent - mm.actualBoundingBoxDescent) / 2;   // centre on the capitals' real height
+  lines.forEach((l, i) => n.fillText(l, cx + nudge, cy + (i - (lines.length - 1) / 2) * fs * 1.05 + capMid));
+  // where each word of the name lands on screen (CSS px), so the load-in name can sink into exactly that spot
+  window.__poolName = { fs: fs / d, words: lines.flatMap((l, i) => {
+    const ly = (cy + (i - (lines.length - 1) / 2) * fs * 1.05 + fs * 0.04) / d, m = t => n.measureText(t).width;
+    let x = cx - m(l) / 2;
+    return l.split(' ').map(w => { const ww = m(w), o = { text: w, cx: (x + ww / 2) / d, cy: ly, w: ww / d }; x += m(w + ' '); return o; });
+  }) };
   n.globalCompositeOperation = 'source-in';
   n.fillStyle = '#c3cfcc'; n.fillRect(0, 0, c.width, c.height);                 // grout inside the letters
   n.globalCompositeOperation = 'source-atop';                                   // tiles only inside the letters, keep the rest
   const mt = Math.max(4 * d, tile / 2), mg = Math.max(0.8 * d, mt * 0.1);
   for (let y = 0; y < c.height; y += mt) for (let x = 0; x < c.width; x += mt) {
-    const v = Math.random();
+    const h = Math.sin(Math.round(x / mt) * 12.9898 + Math.round(y / mt) * 78.233) * 43758.5453, v = h - Math.floor(h);   // the same shade per tile every time, so the load-in can lay identical tiles
     n.fillStyle = `rgb(${24 + v * 14},${42 + v * 14},${66 + v * 16})`;
     n.beginPath(); n.roundRect(x + mg / 2, y + mg / 2, mt - mg, mt - mg, mt * 0.15); n.fill();
   }
@@ -164,6 +187,7 @@ function packWater() {
   }
   waveTex.needsUpdate = true;
 }
+window.__poolRipple = (...a) => disturb(...a);     // the load-in sends a ripple out from the name as it sinks in
 function disturb(px, py, radius, amp) {          // world px, y up
   const gx = px / W * NX, gy = py / H * NY, gr = Math.max(1.2, radius / W * NX);
   for (let y = Math.max(1, Math.floor(gy - gr)); y < Math.min(NY - 1, Math.ceil(gy + gr)); y++)
@@ -298,19 +322,67 @@ if (WATER_DPR) {
 } else scene.add(pool);
 
 // ---------- pool floats ----------
-const R = THREE.MathUtils.clamp(S * 0.09, 41, 86);
-const gltf = await new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).loadAsync('floats.glb?v=3');
+const R = (portrait ? THREE.MathUtils.clamp(S * 0.09, 41, 86) : THREE.MathUtils.clamp(S * 0.104, 41, 115)) * (MIX ? 1.15 : FEW ? 1.25 : 1);   // desktop gets bigger floats; phones keep theirs
+const draco = new DRACOLoader().setDecoderPath('https://unpkg.com/three@0.170.0/examples/jsm/libs/draco/gltf/');
+const gltf = await new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).setDRACOLoader(draco).loadAsync('floats.glb?v=12');
+// Trial (?rings=1): plain luxe pool rings in place of the shapes (your head stays): ivory, sand and navy vinyl, some with
+// thin cabana stripes. Drawn here rather than loaded from the model file.
+const RINGS = new URLSearchParams(location.search).get('rings') === '1';
+const RING_LOOKS = [['#f4efe6', '#1f3350', 8, 'mark'], new URLSearchParams(location.search).get('ring2') !== 'pin' ? ['#dccfb6', '#1f3350', 0, 'band'] : ['#dccfb6', '#1f3350', 28, 0.16], ['#1f3350', '#f4efe6', 12], ['#f4efe6', null, 0], ['#f4efe6', '#b8ab92', 16], ['#dccfb6', '#f4efe6', 10], ['#1f3350', null, 0]];
+function ring(k) {
+  // like a real vinyl tube: one smooth, round chamber all the way round, with the flat welded edge on the outside like
+  // the other floats, and a little inflation valve. The stripes are printed on: even bands with crisp edges.
+  const [base, stripe, n, thin] = RING_LOOKS[k % RING_LOOKS.length];
+  const W = 2048, Hh = 512, cv = document.createElement('canvas'); cv.width = W; cv.height = Hh; const g = cv.getContext('2d');
+  const paintTube = () => {
+  g.fillStyle = base; g.fillRect(0, 0, W, Hh);
+  if (thin === 'band') {
+    // a yacht band, branded: two fine navy lines round the crest of the tube, broken in one place for MP in Simpel.
+    // The texture is wider round the ring than across the tube, so the letters are stretched to come out true.
+    const gap = 0.085, c0 = 0.245;   // c0: lands at the bottom of the ring at reset, so MP reads upright                                   // the break, as a share of the way round
+    g.fillStyle = stripe;
+    for (const v of [0.19, 0.31]) { g.fillRect(0, v * Hh - 4, (c0 - gap / 2) * W, 8); g.fillRect((c0 + gap / 2) * W, v * Hh - 4, (1 - c0 - gap / 2) * W, 8); }
+    g.save(); g.translate(c0 * W, 0.25 * Hh); g.scale(1.4, 1); g.rotate(Math.PI);   // 1.4: the ring's texture is 1.4 times as long round the ring as across the tube, per unit, so the letters keep their shape
+    g.font = `400 ${Hh * 0.1}px Simpel`; if ('letterSpacing' in g) g.letterSpacing = `${Hh * 0.012}px`;
+    g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('MP', 0, Hh * 0.006); g.restore();
+  } else if (thin === 'mark') {
+    // bold bands, with MP printed in ivory on the navy band that lands at the bottom of the ring at reset
+    const c0 = 0.245, off = c0 - 0.5 / n;
+    g.fillStyle = stripe; for (let i = 0; i < n; i += 2) { const x = ((i / n + off) % 1 + 1) % 1 * W; g.fillRect(x, 0, W / n, Hh); g.fillRect(x - W, 0, W / n, Hh); }   // the band that crosses the seam is drawn on both ends, so all eight are even
+    g.fillStyle = base; g.save(); g.translate(c0 * W, 0.25 * Hh); g.scale(1.4, 1); g.rotate(Math.PI);
+    g.font = `400 ${Hh * 0.12}px Simpel`; if ('letterSpacing' in g) g.letterSpacing = `${Hh * 0.014}px`;
+    g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('MP', 0, Hh * 0.006); g.restore();
+  } else if (stripe && thin) { g.fillStyle = stripe; for (let i = 0; i < n; i++) g.fillRect((i + 0.5 - thin / 2) * W / n, 0, thin * W / n, Hh); }   // fine pinstripes
+  else if (stripe) { g.fillStyle = stripe; for (let i = 0; i < n; i += 2) g.fillRect(i * W / n, 0, W / n, Hh); }
+  };
+  paintTube();
+  const map = new THREE.CanvasTexture(cv); map.colorSpace = THREE.SRGBColorSpace; map.anisotropy = 8;
+  if ((thin === 'band' || thin === 'mark') && document.fonts) document.fonts.load('400 40px Simpel').then(() => { paintTube(); map.needsUpdate = true; }).catch(() => {});
+  const m = new THREE.MeshPhysicalMaterial({ name: 'v_white', color: '#ffffff', map, roughness: 0.4, clearcoat: 0.55, clearcoatRoughness: 0.2, sheen: 0.4, sheenRoughness: 0.5, sheenColor: new THREE.Color(base) });
+  const Rm = 1, rt = 0.4;
+  const geo = new THREE.TorusGeometry(Rm, rt, 48, 160); geo.scale(1, 1, 0.88); geo.rotateX(Math.PI / 2);   // a touch flatter than round
+  // the welded edge: a thin flat lip standing out round the outside, in the same printed vinyl so the stripes run onto it
+  const lipGeo = new THREE.TorusGeometry(Rm + rt * 0.96, 0.07, 12, 160); lipGeo.scale(1, 1, 0.22); lipGeo.rotateX(Math.PI / 2);
+  const o = new THREE.Group(); o.add(new THREE.Mesh(geo, m), new THREE.Mesh(lipGeo, m));
+  const vm = new THREE.MeshPhysicalMaterial({ name: 'v_white', color: base === '#1f3350' ? '#f4efe6' : '#f7f3ec', roughness: 0.38, clearcoat: 0.5, clearcoatRoughness: 0.2 });
+  const a0 = 0.7 + k * 1.3 + (thin === 'band' ? Math.PI : 0), top = rt * 0.86;   // the valve keeps clear of the MP
+  const valve = new THREE.Mesh(new THREE.CylinderGeometry(0.085, 0.1, 0.06, 28), vm); valve.position.set(Math.cos(a0) * (Rm + 0.08), top, Math.sin(a0) * (Rm + 0.08));
+  const cap = new THREE.Mesh(new THREE.SphereGeometry(0.06, 20, 12), vm); cap.scale.y = 0.55; cap.position.copy(valve.position).y += 0.04;
+  o.add(valve, cap);
+  return o;
+}
 function makeFloat(d) {
   const group = new THREE.Group(), inner = new THREE.Group(); group.add(inner);
-  const src = gltf.scene.getObjectByName(d.mesh).clone(true);
+  const src = d.mesh === 'F_ring' ? ring(d.ring) : RINGS && d.mesh !== 'F_face' ? ring(TOYS.indexOf(d)) : gltf.scene.getObjectByName(d.mesh).clone(true);
   src.position.set(0, 0, 0);
   src.scale.y *= FLAT;   // the model file is y-up, so this squashes its height
   const holder = new THREE.Group(); holder.rotation.x = Math.PI / 2;      // model file is y-up; the pool looks straight down
   holder.add(src); inner.add(holder);
   const box = new THREE.Box3().setFromObject(holder), size = new THREE.Vector3(); box.getSize(size);
-  const k = (R * 2.5 * (d.size || 1)) / Math.max(size.x, size.y);
+  const k = (R * (d.mesh === 'F_ring' ? 1.75 : RINGS && d.mesh !== 'F_face' ? 2.1 : 2.5 * (d.size || 1))) / Math.max(size.x, size.y);
   holder.scale.setScalar(k);
-  src.traverse(o => { if (o.isMesh) { o.material = vinyl(o.material.clone()); if (d.colors?.[o.material.name]) o.material.color.set(d.colors[o.material.name]); o.material.envMapIntensity = 1; if (o.material.name === 'v_face') { o.material.roughness = 0.5; o.material.clearcoat = 0.35; o.material.clearcoatRoughness = 0.35; o.material.envMapIntensity = 0.6; } } });
+  src.traverse(o => { if (o.isMesh) { o.material = vinyl(o.material.clone()); if (d.colors?.[o.material.name]) o.material.color.set(d.colors[o.material.name]); if (LUXE && o.material.name === 'v_silver') { o.material.metalness = 0.2; o.material.roughness = 0.5; o.material.clearcoat = 0.3; }   // luxe metal: brushed and quiet, not bright brass
+    o.material.envMapIntensity = 1; if (o.material.name === 'v_face') { o.material.roughness = 0.5; o.material.clearcoat = 0.35; o.material.clearcoatRoughness = 0.35; o.material.envMapIntensity = 0.6; } } });
   if (!new URLSearchParams(location.search).has('nofloats')) scene.add(group);
   const w = size.x * k, h = size.y * k;
   return { d, group, inner, shape: { a: w / 2, b: h / 2, hit: Math.max(w, h) * 0.42 }, x: 0, y: 0, vx: 0, vy: 0, a: 0, va: 0, lift: 0, wet: 1, inPool: true, phase: Math.random() * 6.28 };
@@ -318,7 +390,10 @@ function makeFloat(d) {
 const floats = TOYS.map(makeFloat);
 function layout(glide = false) {
   const cx = (POOL.c1[0] + POOL.c2[0]) / 2, cy = (POOL.c1[1] + POOL.c2[1]) / 2;
-  const spots = portrait
+  const spots = MIX ? (portrait ? [[0.3, 0.76], [0.27, 0.16], [0.73, 0.15], [0.5, 0.5], [0.73, 0.7], [0.2, 0.36]]   // phone: a pair above the name, a ring beside you, a pair at the bottom
+                              : [[0.33, 0.2], [0.3, 0.8], [0.7, 0.8], [0.5, 0.5], [0.925, 0.5], [0.075, 0.5]])   // an even ring round the name: a pair above, one each side, a pair below
+    : FEW ? (portrait ? [[0.3, 0.8], [0.32, 0.24], [0.7, 0.2], [0.5, 0.5]] : [[0.24, 0.23], [0.3, 0.79], [0.72, 0.78], [0.5, 0.5]])
+    : portrait
     ? [[0.32, 0.8], [0.68, 0.79], [0.3, 0.6], [0.7, 0.42], [0.34, 0.25], [0.66, 0.2], [0.5, 0.1]]
     // full-screen pool: a ring round the name, the middle floats top and bottom set halfway between their neighbours
     : FULL ? [0, 1, 2, 3, 4, 5, 6].map(k => [[0.16, 0.36], [0.45, 0.19], [0.74, 0.25], [0.74, 0.75], [0.45, 0.81], [0.16, 0.64], [0.88, 0.5]][k]) : [[0.2, 0.68], [0.75, 0.68], [0.82, 0.32], [0.38, 0.27], [0.6, 0.2], [0.15, 0.4], [0.5, 0.72]];
@@ -326,13 +401,17 @@ function layout(glide = false) {
     f.slot ??= i;                                                    // a float keeps its own spot, even after dragging reorders the list
     let x = spots[f.slot][0] * W, y = spots[f.slot][1] * H;
     for (let k = 0; k < 60 && sdPool(x, y) > -f.shape.hit - COPE; k++) { x += (cx - x) * 0.06; y += (cy - y) * 0.06; }
-    f.hx = x; f.hy = y; f.ha = (Math.random() - .5) * 0.6;
+    f.hx = x; f.hy = y; f.ha = f.d.mesh === 'F_ring' ? (f.d.ring === 0 ? 70 * Math.PI / 180 : 0) : (Math.random() - .5) * 0.6;   // the yacht band rests square with MP at the bottom; the striped ring turned 70° anticlockwise so the two don't match
     if (!glide) { f.x = x; f.y = y; f.vx = f.vy = 0; f.a = f.ha; f.va = 0; }
     if (f.d.mesh === 'F_face') {                                     // Max's head always starts just right of the name
       const nameHalf = (portrait ? W * 0.7 : W * 0.58) / 2;
       const ny = FULL ? H / 2 : H - (H - (POOL.c1[1] + POOL.c2[1]) / 2);
       f.hx = portrait ? W / 2 : Math.min(W / 2 + nameHalf + 18 + f.shape.a, W - f.shape.a - 12);
       f.hy = portrait ? ny - H * 0.16 : ny; f.ha = -0.08;
+      if ((FEW || MIX) && !portrait && NAMEBOX) {                             // fewer floats: you sit just under PURWIN, balancing the ship on the left
+        f.hx = W / 2 + nameHalf * 0.5; f.hy = NAMEBOX.cy - NAMEBOX.hh - f.shape.b - 10; f.ha = -0.05;
+      }
+      if (MIX) { f.hx += S * 0.025; f.hy -= S * 0.02; f.ha = -0.2; }   // a touch down and right, tilted a little to the right
       if (!glide) { f.x = f.hx; f.y = f.hy; f.a = f.ha; }
     }
   });
@@ -352,7 +431,7 @@ function layout(glide = false) {
       const ox = nb.hw + r - Math.abs(f.hx - nb.cx), oy = nb.hh + r - Math.abs(f.hy - nb.cy);
       if (ox <= 0 || oy <= 0) continue;
       const face = f.d.mesh === 'F_face';            // your head: beside the name on wide screens, under it on tall ones
-      if (face ? portrait : oy <= ox) f.hy += Math.sign(f.hy - nb.cy || 1) * oy; else f.hx += Math.sign(f.hx - nb.cx || 1) * ox;
+      if (face ? (portrait || FEW || MIX) : oy <= ox) f.hy += Math.sign(f.hy - nb.cy || 1) * oy; else f.hx += Math.sign(f.hx - nb.cx || 1) * ox;
       moved = true;
     }
     for (const f of floats) {
@@ -369,6 +448,7 @@ layout();
 const peek = document.getElementById('peek'), peekVid = peek.querySelector('video');
 let peeking = null;
 function showPeek(f, e) {
+  if (!f.d.href) return hidePeek();   // the plain rings are just for the pool
   if (peeking !== f) {
     peeking = f;
     peek.querySelector('.peek-title').textContent = f.d.label;
@@ -561,7 +641,8 @@ cvs.addEventListener('pointerup', e => {
     if (inNow && !f.inPool) { disturb(f.x, f.y, f.shape.hit * 1.1, -3); sound('splash', 1); }
     f.inPool = inNow;
   }
-  if (tapped) go(down.f);
+  if (tapped && down.f.d.href) go(down.f);
+  else if (tapped) { disturb(down.f.x, down.f.y, down.f.shape.hit, -1.4); plip(0.6); }   // a plain ring just bobs
   down = null;
 });
 function go(f) {

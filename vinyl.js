@@ -19,7 +19,18 @@ const PALETTE = {
   v_hull: '#a9a194',    // the ship's hull: warm stone
   v_silver: '#cdb78c',  // wrench and trims: champagne instead of chrome
 };
+// The luxe look (the default since 2026-12-17; ?look=toys for the old toy colours): one quiet colour family instead of toy colours. Ivory and sand vinyl, deep navy where the toys had
+// black or a strong accent, muted brass for the metal, and a softer, more matte finish with no pearl shimmer.
+export const LUXE = new URLSearchParams(location.search).get('look') !== 'toys';
+const LUXE_PALETTE = {
+  v_red: '#ece5d7', v_green: '#ece5d7', v_yellow: '#ece5d7',   // heart, car, plane: ivory
+  v_white: '#f4efe6', v_cream: '#dccfb6',                     // warm white, and sand for the second tone
+  v_black: '#1f3350', v_navy: '#1f3350', v_vred: '#1f3350',   // camera body, trims, the ship's funnel: deep navy
+  v_hull: '#1f3350',                                          // a navy hull under an ivory deck, like a classic yacht
+  v_glass: '#cfd9da', v_silver: '#b8ab92',                    // pale glass, muted brass
+};
 export function paint(m) {
+  if (LUXE && m && LUXE_PALETTE[m.name]) { m.color.set(LUXE_PALETTE[m.name]); return m; }
   if (RESORT && m && PALETTE[m.name]) m.color.set(PALETTE[m.name]);   // three converts the hex into its working colour space itself
   return m;
 }
@@ -28,10 +39,10 @@ export function vinyl(m) {
   if (!VINYL || !m || m.name === 'v_face' || !m.isMeshPhysicalMaterial) return m;
   if (m.metalness > 0.3) { m.roughness = Math.max(m.roughness, 0.3); m.clearcoatRoughness = 0.2; return m; }   // silver parts: a touch softer
   const c = m.color.clone(), light = c.r + c.g + c.b > 2.2;
-  m.roughness = 0.3;                        // satin vinyl, not polished rubber
-  m.clearcoat = 0.8; m.clearcoatRoughness = 0.14;   // a thin, soft wet shine on top
+  m.roughness = LUXE ? 0.48 : 0.3;                        // satin vinyl, not polished rubber (softer still for luxe)
+  m.clearcoat = LUXE ? 0.4 : 0.8; m.clearcoatRoughness = LUXE ? 0.3 : 0.14;   // a thin, soft wet shine on top
   m.sheen = 0.5; m.sheenRoughness = 0.5; m.sheenColor = c.clone();   // the edge glow in the float's own colour, so colours stay rich
-  if (light) { m.iridescence = 0.2; m.iridescenceIOR = 1.3; m.iridescenceThicknessRange = [180, 420]; }   // a faint pearl shimmer on white and cream only
+  if (light && !LUXE) { m.iridescence = 0.2; m.iridescenceIOR = 1.3; m.iridescenceThicknessRange = [180, 420]; }   // a faint pearl shimmer on white and cream only
   m.needsUpdate = true;
   return m;
 }

@@ -243,20 +243,25 @@
   .foot-still { font-size: clamp(12px, 1.2vw, 16px); padding-bottom: 28px; }
   .pool-foot.no-gl { background: #efece6; border-top: 1px solid rgba(29,27,25,.1); }
 
-  /* ── splash while the pool gets ready: the name draws together on cream, then lifts away (once per visit) ── */
+  /* ── load-in: the name in plain Simpel on cream, exactly where it sits in the pool; the grout lines come up through it
+        and it becomes the tiled name; then the cream clears outward from it and the view settles back into the pool (once per visit) ── */
   .splash { display: none; }
-  html.js .splash { position: fixed; inset: 0; z-index: 300; display: flex; align-items: center; justify-content: center; background: #efece6;
-                    transition: opacity .9s cubic-bezier(.45,0,.2,1), visibility 0s linear .9s; }
+  html.js .splash { position: fixed; inset: 0; z-index: 300; display: block; transform-origin: 50% 50%; transition: opacity .7s ease, visibility 0s linear .7s; }
   html.js.splash-skip .splash { display: none; }
-  .splash-name { font-family: var(--display); font-weight: 500; color: #3a4656; text-transform: uppercase; white-space: nowrap;
-                 font-size: clamp(14px, 1.5vw, 19px); opacity: 0; letter-spacing: .7em; margin-right: -.7em; filter: blur(5px);
-                 transition: opacity .8s ease, filter .6s cubic-bezier(.4,0,.6,1), letter-spacing 1.2s cubic-bezier(.45,0,.2,1), margin-right 1.2s cubic-bezier(.45,0,.2,1), transform .9s cubic-bezier(.45,0,.2,1); }
-  .splash.is-on .splash-name { opacity: 1; }
-  .splash.is-tight .splash-name { letter-spacing: .16em; margin-right: -.16em; filter: blur(0); }
+  .splash-bg { position: absolute; inset: 0; background: #efece6; }
+  html.dark .splash-bg { background: #121619; }
+  .splash.is-open .splash-bg { -webkit-mask-image: radial-gradient(circle at var(--cx) var(--cy), transparent var(--r), #000 calc(var(--r) + var(--f)));
+                                       mask-image: radial-gradient(circle at var(--cx) var(--cy), transparent var(--r), #000 calc(var(--r) + var(--f))); }
+  .splash-tiles { position: absolute; }
+  .splash-tiles i { position: absolute; inset: 0; background-repeat: no-repeat; background-size: 100% 100%; }
+  .splash-plain { background-image: var(--solid); animation: nameIn .85s cubic-bezier(.2,.6,.2,1) .2s both; }
+  .splash-lined { background-image: var(--tile); animation: linesIn .85s cubic-bezier(.45,0,.35,1) 1.05s both; }
+  @keyframes nameIn { from { opacity: 0; filter: blur(6px); } to { opacity: 1; filter: blur(0); } }
+  @keyframes linesIn { from { opacity: 0; } to { opacity: 1; } }
+  html.splash-on .hero, html.splash-on .splash { transform: scale(1.035); transform-origin: 50% 50%; }   /* the view starts a touch close and settles back as the cream clears */
   .splash.is-leave { opacity: 0; visibility: hidden; }
-  .splash.is-leave .splash-name { opacity: 0; filter: blur(3px); transform: translateY(-60%); transition: opacity .7s ease, filter .7s ease, transform .9s cubic-bezier(.45,0,.2,1); }
-  body.splash-lock { overflow: hidden; }
-  @media (prefers-reduced-motion: reduce) { .splash-name { transition: opacity .3s ease; letter-spacing: .16em; margin-right: -.16em; filter: none; } }
+  .splash.is-gone { display: none !important; }
+  @media (prefers-reduced-motion: reduce) { .splash-plain, .splash-lined { animation: none; } .splash-plain { display: none; } html.splash-on .hero, html.splash-on .splash { transform: none; } }
   .hero:not(.gl-ready) .hint { visibility: hidden; }
   .card-media video { border-radius: inherit; }
 
@@ -276,7 +281,7 @@
 <style>:root { --nav-bg: rgba(255,255,255,.85); }</style>
 </head>
 <body>
-<div class="splash" id="splash" aria-hidden="true"><span class="splash-name">Maxwell Purwin</span></div>
+<div class="splash" id="splash" aria-hidden="true"><div class="splash-bg"></div><div class="splash-tiles" id="splashTiles"></div></div>
 <h1 class="sr">Maxwell Purwin</h1>
 <nav>
   <a href="#" class="nav-logo">Maxwell Purwin</a>
@@ -360,23 +365,84 @@
   });
   addEventListener('pageshow', e => { if (e.persisted) veil.classList.remove('on'); });
 
-  // splash: name draws together while the pool gets ready; lifts once it's drawing (or after a wait, with the fallback)
-  const splash = document.getElementById('splash'), foot = document.getElementById('poolFoot');
-  const skip = document.documentElement.classList.contains('splash-skip');
-  const start = performance.now(), MIN = 1500, MAX = 7000;
-  if (!skip) {
-    document.body.classList.add('splash-lock');
-    requestAnimationFrame(() => { splash.classList.add('is-on'); setTimeout(() => splash.classList.add('is-tight'), 40); });
-  }
-  let lifted = false;
-  const lift = () => {
-    if (lifted) return; lifted = true;
-    const wait = skip ? 0 : Math.max(0, MIN - (performance.now() - start));
-    setTimeout(() => { splash.classList.add('is-leave'); document.body.classList.remove('splash-lock'); try { sessionStorage.setItem('mp-splash', '1'); } catch (e) {} }, wait);
+  // load-in: the name in plain Simpel on cream, drawn with the pool's own tile grid and shades so it sits exactly on the
+  // pool's lettering; the grout lines fade up through it. Once the pool is drawing, the cream clears outward from the name,
+  // the view settles back a touch, and the name hands over to the pool's own. The name animates in CSS, so it stays smooth
+  // while the 3D loads.
+  const splash = document.getElementById('splash'), box = document.getElementById('splashTiles'), foot = document.getElementById('poolFoot');
+  const skip = document.documentElement.classList.contains('splash-skip'), reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const SHOWN = 1900, HOLD = 400, OPEN = 1500, MAX = 7000;   // SHOWN: the name and its lines are in; HOLD: a breath on the tiled name
+  let builtAt = null, view = null, lifted = false, canOpen = false;
+  try { CSS.registerProperty({ name: '--r', syntax: '<length>', inherits: false, initialValue: '0px' }); canOpen = true; } catch (e) { canOpen = !!(e && e.name === 'InvalidModificationError'); }
+  // scrolling is held during the intro without hiding the scrollbar, so the page never changes width and the name stays exactly on the pool's
+  const hold = e => { if (e.type !== 'keydown' || [' ', 'PageDown', 'PageUp', 'ArrowDown', 'ArrowUp', 'Home', 'End'].includes(e.key)) e.preventDefault(); };
+  const holdOn = ['wheel', 'touchmove', 'keydown'];
+  if (!skip) { document.documentElement.classList.add('splash-on'); holdOn.forEach(t => addEventListener(t, hold, { passive: false })); }
+  const done = () => { holdOn.forEach(t => removeEventListener(t, hold, { passive: false })); try { sessionStorage.setItem('mp-splash', '1'); } catch (e) {} };
+  const shade = (i, j) => { const h = Math.sin(i * 12.9898 + j * 78.233) * 43758.5453; return h - Math.floor(h); };
+  const build = () => {
+    const root = document.documentElement, on = root.classList.contains('splash-on');
+    root.classList.remove('splash-on'); const hb = hero.getBoundingClientRect(); if (on) root.classList.add('splash-on');   // where the pool sits before the slight zoom
+    const W = hero.clientWidth, H = hero.clientHeight, d = Math.min(devicePixelRatio || 1, 2);
+    const portrait = W / H < 1.05, S = Math.min(W, H), tile = Math.max(9, Math.round(S / 48)) * d, mt = Math.max(4 * d, tile / 2), mg = Math.max(0.8 * d, mt * 0.1);
+    const lines = portrait ? ['MAXWELL', 'PURWIN'] : ['MAXWELL PURWIN'], dark = document.documentElement.classList.contains('dark');
+    const c = document.createElement('canvas'), n = c.getContext('2d');
+    const setFont = fs => { n.font = `400 ${fs}px Simpel`; if ('letterSpacing' in n) n.letterSpacing = `${fs * 0.04}px`; n.textAlign = 'center'; n.textBaseline = 'middle'; };
+    let fs = 100 * d; setFont(fs);
+    const widest = Math.max(...lines.map(l => n.measureText(l).width));
+    fs *= ((portrait ? W * 0.7 : W * 0.58) * d) / widest;
+    const hw = widest * (fs / (100 * d)) / 2 + fs * 0.04, hh = ((lines.length - 1) * fs * 1.05 + fs * 0.8) / 2, cx = W / 2 * d, cy = H / 2 * d;
+    const i0 = Math.max(0, Math.floor((cx - hw - fs * 0.2) / mt)), j0 = Math.max(0, Math.floor((cy - hh - fs * 0.25) / mt));
+    const ni = Math.ceil((2 * hw + fs * 0.4) / mt) + 1, nj = Math.ceil((2 * hh + fs * 0.5) / mt) + 1, bx = i0 * mt, by = j0 * mt;
+    c.width = Math.ceil(ni * mt); c.height = Math.ceil(nj * mt); setFont(fs); n.fillStyle = '#000';
+    const nudge = 'letterSpacing' in n ? fs * 0.02 : 0;   // same half-spacing shift as the pool, so the ink is centred and matches it
+    const mm = n.measureText(lines[0]), capMid = (mm.actualBoundingBoxAscent - mm.actualBoundingBoxDescent) / 2;   // centre on the capitals' real height, as the pool does
+    lines.forEach((l, k) => n.fillText(l, cx - bx + nudge, cy - by + (k - (lines.length - 1) / 2) * fs * 1.05 + capMid));
+    const sol = document.createElement('canvas'); sol.width = c.width; sol.height = c.height;   // the plain letters
+    const sg = sol.getContext('2d'); sg.drawImage(c, 0, 0); sg.globalCompositeOperation = 'source-in'; sg.fillStyle = dark ? '#c9c2b6' : '#1f3350'; sg.fillRect(0, 0, c.width, c.height);
+    // the tiled letters, glazed and grouted exactly like the pool's (pale stone on the dark screen, so they read)
+    n.globalCompositeOperation = 'source-in'; n.fillStyle = dark ? '#3a434b' : '#c3cfcc'; n.fillRect(0, 0, c.width, c.height);
+    n.globalCompositeOperation = 'source-atop';
+    for (let j = 0; j < nj; j++) for (let i = 0; i < ni; i++) {
+      const v = shade(i0 + i, j0 + j);
+      n.fillStyle = dark ? `rgb(${200 + v * 16},${193 + v * 16},${181 + v * 14})` : `rgb(${24 + v * 14},${42 + v * 14},${66 + v * 16})`;
+      n.beginPath(); n.roundRect(i * mt + mg / 2, j * mt + mg / 2, mt - mg, mt - mg, mt * 0.15); n.fill();
+    }
+    box.style.cssText = `left:${hb.left + bx / d}px;top:${hb.top + by / d}px;width:${c.width / d}px;height:${c.height / d}px;--tile:url(${c.toDataURL()});--solid:url(${sol.toDataURL()})`;
+    const plain = document.createElement('i'), lined = document.createElement('i');
+    plain.className = 'splash-plain'; lined.className = 'splash-lined';
+    box.append(plain, lined);
+    view = { cx: hb.left + cx / d, cy: hb.top + cy / d };
+    builtAt = performance.now() + (reduce ? 0 : SHOWN);
+    lift();
   };
+  // into the site: the cream clears outward from the name with a very soft edge while the view settles back a touch,
+  // and the tiled name hands over to the pool's own lettering underneath
+  const settle = () => { document.documentElement.classList.remove('splash-on'); };
+  const sink = () => {
+    lifted = true; done();
+    if (hero.classList.contains('no-gl') || reduce || !canOpen || !view) { settle(); splash.classList.add('is-leave'); setTimeout(() => splash.classList.add('is-gone'), 800); return; }
+    const bg = splash.querySelector('.splash-bg');
+    const rmax = Math.hypot(Math.max(view.cx, innerWidth - view.cx), Math.max(view.cy, innerHeight - view.cy)) + 20, feather = rmax * 0.75;
+    splash.style.setProperty('--cx', view.cx + 'px'); splash.style.setProperty('--cy', view.cy + 'px'); splash.style.setProperty('--f', feather + 'px');
+    splash.classList.add('is-open');
+    bg.animate([{ '--r': -feather + 'px' }, { '--r': rmax + 'px' }], { duration: OPEN, easing: 'cubic-bezier(.45,0,.2,1)', fill: 'forwards' });
+    box.animate([{ opacity: 1 }, { opacity: 0 }], { delay: OPEN * 0.5, duration: OPEN * 0.54, easing: 'cubic-bezier(.4,0,.2,1)', fill: 'forwards' });
+    const back = [{ transform: 'scale(1.035)' }, { transform: 'scale(1)' }], ease = { duration: OPEN + 600, easing: 'cubic-bezier(.35,0,.15,1)', fill: 'forwards' };
+    const a1 = hero.animate(back, ease); splash.animate(back, ease);   // both together, so the name stays exactly on the pool's
+    a1.finished.then(() => { settle(); a1.cancel(); }).catch(() => {});
+    setTimeout(() => splash.classList.add('is-gone'), OPEN + 650);
+  };
+  const lift = () => {
+    if (lifted || skip) return;
+    if (builtAt === null || !(ready() || hero.classList.contains('no-gl'))) return;   // wait for the name to finish and the pool to be drawing
+    const left = builtAt + HOLD - performance.now();
+    if (left > 0) return setTimeout(lift, left);
+    sink();
+  };
+  if (!skip) (document.fonts ? document.fonts.load('400 100px Simpel') : Promise.resolve()).catch(() => {}).then(build);
   const ready = () => hero.classList.contains('gl-ready');
-  if (ready()) lift();
-  else new MutationObserver((_, mo) => { if (ready()) { mo.disconnect(); hero.classList.remove('no-gl'); foot.classList.remove('no-gl'); lift(); } }).observe(hero, { attributes: true, attributeFilter: ['class'] });
+  if (!ready()) new MutationObserver((_, mo) => { if (ready()) { mo.disconnect(); hero.classList.remove('no-gl'); foot.classList.remove('no-gl'); lift(); } }).observe(hero, { attributes: true, attributeFilter: ['class'] });
   const fail = () => { if (!ready()) { hero.classList.add('no-gl'); if (!foot.classList.contains('gl-ready')) foot.classList.add('no-gl'); lift(); } };
   setTimeout(fail, MAX);
   window.__poolFail = fail;   // the 3D script couldn't load, or WebGL isn't available: go straight to the fallback
@@ -386,6 +452,6 @@
 <script type="importmap">
 { "imports": { "three": "https://unpkg.com/three@0.170.0/build/three.module.js", "three/addons/": "https://unpkg.com/three@0.170.0/examples/jsm/" } }
 </script>
-<script type="module" src="pool_script.js?v=67" onerror="window.__poolFail && window.__poolFail()"></script>
+<script type="module" src="pool_script.js?v=76" onerror="window.__poolFail && window.__poolFail()"></script>
 </body>
 </html>
