@@ -306,7 +306,7 @@
   <p class="intro">Creative manager and multidisciplinary creative directing visual identity across motion, graphic design, and social content.</p>
   <div class="grid" id="grid" data-layout="paired">
     <a class="card" href="virginvoyages/">
-      <div class="card-media" data-gif="/images/VV Header Website.gif" style="--fallback: linear-gradient(135deg, #0a1f4e 0%, #0e3a7a 40%, #0a2d6b 70%, #061530 100%)"><video muted loop playsinline preload="none" poster="https://res.cloudinary.com/dfscbinjh/video/upload/so_0,q_auto,f_jpg,w_1280,c_limit/v1792857967/VV_Header_Website_kiizb4.jpg" data-src="https://res.cloudinary.com/dfscbinjh/video/upload/q_auto,w_1280,c_limit/v1792857967/VV_Header_Website_kiizb4.mp4"></video></div>
+      <div class="card-media" data-gif="/images/VV Header Website.gif" style="--fallback: linear-gradient(135deg, #0a1f4e 0%, #0e3a7a 40%, #0a2d6b 70%, #061530 100%)"><video muted loop playsinline preload="none" poster="https://res.cloudinary.com/dfscbinjh/video/upload/so_0,q_auto,f_jpg,w_1280,c_limit/v1797626323/VV_Header_12_26.jpg" data-src="https://res.cloudinary.com/dfscbinjh/video/upload/q_auto,w_1280,c_limit/v1797626323/VV_Header_12_26.mp4" data-local="/images/VV%20Header_12_26.mp4"></video></div>
       <div class="card-meta"><h2 class="card-title">Virgin Voyages</h2><span class="card-type">Social Strategy & Content</span><span class="card-cta">View project<i></i></span></div>
     </a>
     <a class="card" href="universitymotors/">
@@ -350,7 +350,9 @@
   }, { rootMargin: '200px' }) : null;
   // each card: the Cloudinary video, then the GIF on GitHub, then the project's colour
   const toGif = (m, v) => {
-    if (m.dataset.fell) return; m.dataset.fell = '1';
+    if (m.dataset.fell) return;
+    if (v.dataset.local && v.src !== new URL(v.dataset.local, location.href).href) { v.src = v.dataset.local; v.play(); return; }   // the copy on GitHub first
+    m.dataset.fell = '1';
     if (io) io.unobserve(v); v.remove();
     const img = new Image(); img.alt = ''; img.decoding = 'async';
     img.onerror = () => { img.remove(); m.classList.add('is-bare'); };
@@ -359,7 +361,7 @@
   document.querySelectorAll('#grid .card').forEach(a => {
     const v = a.querySelector('video'), m = a.querySelector('.card-media');
     v.addEventListener('error', () => toGif(m, v));
-    const play = v.play.bind(v); v.play = () => play().catch(e => { if (e && (e.name === 'NotAllowedError' || e.name === 'NotSupportedError')) toGif(m, v); });
+    const play = v.play.bind(v); v.play = () => { const was = v.src; return play().catch(e => { if (v.src === was && e && (e.name === 'NotAllowedError' || e.name === 'NotSupportedError')) toGif(m, v); }); };   // ignore a source that's since been swapped
     if (io) io.observe(v); else { v.src = v.dataset.src; v.play(); }
     a.addEventListener('click', e => { if (e.metaKey || e.ctrlKey || e.shiftKey || 'onpageswap' in window) return; e.preventDefault(); veil.classList.add('on'); setTimeout(() => { location.href = a.getAttribute('href'); }, 440); });
   });
@@ -452,6 +454,6 @@
 <script type="importmap">
 { "imports": { "three": "https://unpkg.com/three@0.170.0/build/three.module.js", "three/addons/": "https://unpkg.com/three@0.170.0/examples/jsm/" } }
 </script>
-<script type="module" src="pool_script.js?v=83" onerror="window.__poolFail && window.__poolFail()"></script>
+<script type="module" src="pool_script.js?v=84" onerror="window.__poolFail && window.__poolFail()"></script>
 </body>
 </html>

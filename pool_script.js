@@ -21,7 +21,7 @@ const CAMS = {
   x: { v_black: '#ece5d7', v_silver: '#1f3350', v_red: '#b8ab92' },                                          // the current trial, for comparison
 };
 const TOYS = [
-  { label: 'Virgin Voyages',          type: 'Social Strategy & Content', href: 'virginvoyages/',        media: 'v1792857967/VV_Header_Website_kiizb4',              mesh: 'F_ship', size: 1.3 },
+  { label: 'Virgin Voyages',          type: 'Social Strategy & Content', href: 'virginvoyages/',        media: 'v1797626323/VV_Header_12_26', local: '/images/VV%20Header_12_26.mp4',     mesh: 'F_ship', size: 1.3 },
   { label: 'University Motors',       type: 'Automotive Video',          href: 'universitymotors/',     media: 'v1792859416/University_Motors_GIF_Website_2_redsjt', mesh: 'F_car' },
   { label: 'Comstock Park Body Shop', type: 'Branding & Video',          href: 'comstockparkbodyshop/', media: 'v1792858344/CPBS_HEADER_GIF_2_dp2tlg',              mesh: 'F_wrench' },
   { label: 'Digital Limelight Media', type: 'Commercial Production',     href: 'dlm/',                  media: 'v1792858727/DLM_HEADER_1_uop8be',                    mesh: 'F_heart' },
@@ -457,6 +457,7 @@ function showPeek(f, e) {
     if (peekVid.dataset.for !== f.d.media) {
       peekVid.dataset.for = f.d.media;
       peekVid.poster = `${CLOUD}so_1.5,q_auto,f_jpg,w_520,c_limit/${f.d.media}.jpg`;
+      peekVid.onerror = f.d.local ? () => { peekVid.onerror = null; peekVid.src = f.d.local; peekVid.play().catch(() => {}); } : null;   // the copy on GitHub if Cloudinary fails
       peekVid.src = `${CLOUD}q_auto,w_520,c_limit/${f.d.media}.mp4`;
     }
     peekVid.play().catch(() => {});

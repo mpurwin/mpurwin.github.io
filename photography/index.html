@@ -1502,7 +1502,8 @@ document.querySelectorAll('.hub-send').forEach(btn => btn.addEventListener('clic
     const v = document.createElement('video');
     v.muted = true; v.loop = true; v.playsInline = true; v.autoplay = true;
     v.setAttribute('muted', ''); v.setAttribute('playsinline', ''); v.setAttribute('aria-hidden', 'true');
-    const src = document.createElement('source'); src.src = bg.dataset.video; src.type = 'video/mp4'; v.appendChild(src);
+    let src = document.createElement('source'); src.src = bg.dataset.video; src.type = 'video/mp4'; v.appendChild(src);
+    if (bg.dataset.local) { src = document.createElement('source'); src.src = bg.dataset.local; src.type = 'video/mp4'; v.appendChild(src); }   // the copy on GitHub if Cloudinary fails
     let done = false;
     const fallback = () => { if (done) return; done = true; v.remove(); bg.classList.add('use-gif'); };
     src.addEventListener('error', fallback); v.addEventListener('error', fallback);

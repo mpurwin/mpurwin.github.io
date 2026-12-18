@@ -930,7 +930,7 @@ nav:not(.is-visible) .nav-links a:hover { color: #fff !important; }
 
 <!-- HEADER: one header, the project film full bleed with the name on it -->
 <header class="vid-hero" id="bandHero">
-  <div class="hero-bg" id="vv-hero-bg"><video autoplay muted loop playsinline preload="auto" aria-hidden="true" poster="https://res.cloudinary.com/dfscbinjh/video/upload/so_0,q_auto,f_jpg,w_1920,c_limit/v1792857967/VV_Header_Website_kiizb4.jpg"><source src="https://res.cloudinary.com/dfscbinjh/video/upload/q_auto,w_1920,c_limit/v1792857967/VV_Header_Website_kiizb4.mp4" type="video/mp4"></video></div>
+  <div class="hero-bg" id="vv-hero-bg"><video autoplay muted loop playsinline preload="auto" aria-hidden="true" poster="https://res.cloudinary.com/dfscbinjh/video/upload/so_0,q_auto,f_jpg,w_1920,c_limit/v1797626323/VV_Header_12_26.jpg"><source src="https://res.cloudinary.com/dfscbinjh/video/upload/q_auto,w_1920,c_limit/v1797626323/VV_Header_12_26.mp4" type="video/mp4"><source src="/images/VV%20Header_12_26.mp4" type="video/mp4"></video></div>
   <h1 class="vid-title">Virgin<br>Voyages<span class="vid-sub">Social Media &amp; Content Strategy</span></h1>
 </header>
 
@@ -1592,7 +1592,7 @@ document.querySelectorAll('.hub-send').forEach(btn => btn.addEventListener('clic
   if (!v) return;
   let done = false;
   const fallback = () => { if (done) return; done = true; v.remove(); bg.classList.add('use-gif'); };
-  v.querySelector('source').addEventListener('error', fallback);
+  [...v.querySelectorAll('source')].pop().addEventListener('error', fallback);   // Cloudinary first, then the copy on GitHub
   v.addEventListener('error', fallback);
   if (v.error || v.networkState === 3) fallback();   // it may have failed before this ran
   const p = v.play(); if (p && p.catch) p.catch(e => { if (e.name !== 'AbortError') fallback(); });
@@ -1643,7 +1643,8 @@ document.querySelectorAll('.hub-send').forEach(btn => btn.addEventListener('clic
     const v = document.createElement('video');
     v.muted = true; v.loop = true; v.playsInline = true; v.autoplay = true;
     v.setAttribute('muted', ''); v.setAttribute('playsinline', ''); v.setAttribute('aria-hidden', 'true');
-    const src = document.createElement('source'); src.src = bg.dataset.video; src.type = 'video/mp4'; v.appendChild(src);
+    let src = document.createElement('source'); src.src = bg.dataset.video; src.type = 'video/mp4'; v.appendChild(src);
+    if (bg.dataset.local) { src = document.createElement('source'); src.src = bg.dataset.local; src.type = 'video/mp4'; v.appendChild(src); }   // the copy on GitHub if Cloudinary fails
     let done = false;
     const fallback = () => { if (done) return; done = true; v.remove(); bg.classList.add('use-gif'); };
     src.addEventListener('error', fallback); v.addEventListener('error', fallback);

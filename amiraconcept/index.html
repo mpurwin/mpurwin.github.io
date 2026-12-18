@@ -336,7 +336,7 @@ footer{border-top:1px solid var(--gray-200);padding:40px 48px;display:flex;flex-
     <span class="pnav-title">Just For Fun</span>
     <span class="pnav-type">Personal Projects</span>
   </a>
-  <a href="/virginvoyages/" class="pnav-item next reveal"><div class="pnav-bg pnav-bg-vv" data-video="https://res.cloudinary.com/dfscbinjh/video/upload/q_auto,w_960,c_limit/v1792857967/VV_Header_Website_kiizb4.mp4"></div>
+  <a href="/virginvoyages/" class="pnav-item next reveal"><div class="pnav-bg pnav-bg-vv" data-video="https://res.cloudinary.com/dfscbinjh/video/upload/q_auto,w_960,c_limit/v1797626323/VV_Header_12_26.mp4" data-local="/images/VV%20Header_12_26.mp4"></div>
     <span class="pnav-dir">Next &#8594;</span>
     <span class="pnav-title">Virgin Voyages</span>
     <span class="pnav-type">Social Media &amp; Content Strategy</span>
@@ -486,7 +486,8 @@ document.querySelectorAll('.slot img').forEach(img => {
     const v = document.createElement('video');
     v.muted = true; v.loop = true; v.playsInline = true; v.autoplay = true;
     v.setAttribute('muted', ''); v.setAttribute('playsinline', ''); v.setAttribute('aria-hidden', 'true');
-    const src = document.createElement('source'); src.src = bg.dataset.video; src.type = 'video/mp4'; v.appendChild(src);
+    let src = document.createElement('source'); src.src = bg.dataset.video; src.type = 'video/mp4'; v.appendChild(src);
+    if (bg.dataset.local) { src = document.createElement('source'); src.src = bg.dataset.local; src.type = 'video/mp4'; v.appendChild(src); }   // the copy on GitHub if Cloudinary fails
     let done = false;
     const fallback = () => { if (done) return; done = true; v.remove(); bg.classList.add('use-gif'); };
     src.addEventListener('error', fallback); v.addEventListener('error', fallback);
